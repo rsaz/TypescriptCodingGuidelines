@@ -60,9 +60,13 @@ p code,li code,td code,h3 code,.enf code{font-size:.85em;background:var(--sky);p
 .kbtn:hover{border-color:var(--blue)}
 .kbtn span{flex:1;text-align:left}
 kbd{font:500 12px var(--mono);border:1px solid var(--line);background:var(--bg);border-radius:6px;padding:2px 6px;color:var(--mute)}
-.gh{display:flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:10px;color:var(--ink);border:1px solid var(--line);transition:border-color .2s}
-.gh:hover{border-color:var(--blue)}
-.gh svg{width:20px;height:20px}
+.gh{display:flex;align-items:center;justify-content:center;gap:8px;min-width:40px;height:40px;padding:0 10px;border-radius:10px;color:var(--ink);border:1px solid var(--line);text-decoration:none;font-weight:600;font-size:14px;transition:border-color .2s,background-color .2s}
+.gh:hover{border-color:var(--blue);background:var(--soft)}
+.gh svg{width:20px;height:20px;flex:none}
+.star{display:flex;align-items:center;gap:5px;padding-left:9px;border-left:1px solid var(--line);font-variant-numeric:tabular-nums}
+.star[hidden]{display:none}
+.star svg{width:14px;height:14px;color:#e3a008;transition:transform .5s var(--ease)}
+.gh:hover .star svg{transform:rotate(72deg) scale(1.15)}
 @media(max-width:980px){.links{display:none}}
 @media(max-width:640px){.kbtn{min-width:0;width:40px;justify-content:center;padding:0}.kbtn span,.kbtn kbd{display:none}.brand small{display:none}}
 
@@ -284,7 +288,7 @@ dialog#pal::backdrop{background:#04101f80;backdrop-filter:blur(4px)}
     </nav>
     <span class="sp"></span>
     <button class="kbtn" id="openPal" type="button" aria-label="Search rules"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>Search rules</span><kbd>Ctrl K</kbd></button>
-    <a class="gh" href="https://github.com/rsaz/TypescriptCodingGuidelines" aria-label="GitHub repository"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg></a>
+    <a class="gh" href="https://github.com/rsaz/TypescriptCodingGuidelines" aria-label="GitHub repository"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg><span class="star" id="star" hidden><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 6 6.6.8-4.9 4.5 1.3 6.5L12 17l-5.9 3.3 1.3-6.5L2.5 9.3l6.6-.8z"/></svg><span id="stars"></span></span></a>
   </div>
 </header>
 
@@ -681,6 +685,29 @@ document.addEventListener("keydown", (e) => {
   if ((e.key === "k" && (e.metaKey || e.ctrlKey)) || (e.key === "/" && !typing)) { e.preventDefault(); openPal(); }
 });
 if (/Mac|iPhone|iPad/.test(navigator.platform)) $(".kbtn kbd").textContent = "⌘K";
+
+/* ---------- GitHub stars (live, cached for an hour; silently absent offline) ---------- */
+const fmt = (n) => (n >= 1000 ? `${(n / 1000).toFixed(n >= 10000 ? 0 : 1)}k` : String(n));
+function showStars(n, animate) {
+  const el = $("#stars");
+  $("#star").hidden = false;
+  $(".gh").setAttribute("aria-label", `GitHub repository, ${n} stars`);
+  if (animate && !calm && n < 1000) countUp(el, n, 900);
+  else el.textContent = fmt(n);
+}
+const starCache = store.get("tscg-stars", null);
+if (starCache) showStars(starCache.n, false);
+if (!starCache || Date.now() - starCache.t > 3_600_000) {
+  fetch("https://api.github.com/repos/rsaz/TypescriptCodingGuidelines", { headers: { Accept: "application/vnd.github+json" } })
+    .then((r) => (r.ok ? r.json() : Promise.reject(new Error(String(r.status)))))
+    .then((repo) => {
+      const n = Number(repo.stargazers_count);
+      if (!Number.isFinite(n)) return;
+      store.set("tscg-stars", { n, t: Date.now() });
+      showStars(n, !starCache);
+    })
+    .catch(() => {});
+}
 
 /* ---------- top bar + deep links ---------- */
 const topBar = $("#top");
