@@ -29,7 +29,7 @@ Edition **2026.12** · written for **TypeScript 7** (native compiler), with **6.
 **In your project**
 
 ```sh
-curl -o AGENTS.md https://raw.githubusercontent.com/<you>/TypescriptCodingGuidelines/main/AGENTS.md
+curl -o AGENTS.md https://raw.githubusercontent.com/rsaz/TypescriptCodingGuidelines/main/AGENTS.md
 ```
 
 Then extend the reference config:

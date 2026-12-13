@@ -2,7 +2,7 @@
 
 **Edition 2026.12** · Targets TypeScript **7.0** (native compiler) with **6.0** as the bridge release · Last reviewed December 13, 2026
 
-Editors: [Richard Zampieri](https://github.com/) · [You? See CONTRIBUTING](CONTRIBUTING.md)
+Editors: [Richard Zampieri](https://github.com/rsaz) · [You? See CONTRIBUTING](CONTRIBUTING.md)
 
 > One rulebook for two kinds of readers: **people** who want to know *why*, and **AI coding agents** that need rules they can apply, check and cite.
 
