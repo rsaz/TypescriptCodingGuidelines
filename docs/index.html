@@ -53,7 +53,7 @@ p code,li code,td code,h3 code,.enf code{font-size:.85em;background:var(--sky);p
 .brand svg{width:30px;height:30px;flex:none}
 .brand small{font:500 12px var(--mono);color:var(--mute);border:1px solid var(--line);border-radius:999px;padding:1px 8px}
 .links{display:flex;gap:4px;margin-left:8px}
-.links a{color:var(--mute);text-decoration:none;font-size:15px;font-weight:500;padding:8px 10px;border-radius:8px;transition:color .2s,background-color .2s}
+.links a{color:var(--mute);text-decoration:none;font-size:15px;font-weight:500;padding:8px 10px;border-radius:8px;white-space:nowrap;transition:color .2s,background-color .2s}
 .links a:hover{color:var(--ink);background:var(--soft)}
 .sp{flex:1}
 .kbtn{display:flex;align-items:center;gap:10px;min-height:40px;padding:6px 8px 6px 12px;border-radius:10px;border:1px solid var(--line);background:var(--soft);color:var(--mute);font-size:14px;min-width:220px;transition:border-color .2s}
@@ -67,7 +67,9 @@ kbd{font:500 12px var(--mono);border:1px solid var(--line);background:var(--bg);
 .star[hidden]{display:none}
 .star svg{width:14px;height:14px;color:#e3a008;transition:transform .5s var(--ease)}
 .gh:hover .star svg{transform:rotate(72deg) scale(1.15)}
-@media(max-width:980px){.links{display:none}}
+@media(max-width:1240px){.kbtn{min-width:170px}}
+@media(max-width:1180px){.links a:nth-child(n+4){display:none}}
+@media(max-width:940px){.links{display:none}}
 @media(max-width:640px){.kbtn{min-width:0;width:40px;justify-content:center;padding:0}.kbtn span,.kbtn kbd{display:none}.brand small{display:none}}
 
 /* hero */
