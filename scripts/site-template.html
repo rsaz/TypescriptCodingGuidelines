@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TypeScript coding guidelines</title>
+<meta name="claude:search" content="An interactive rulebook of TypeScript coding guidelines for people and AI coding agents, targeting TypeScript 7. Search and filter rules by level and section, read compiler-checked do and don't examples, and assemble a pack of rules to paste into an agent's instructions. Looks like a blue reference manual with dark code editor panels; also known as a style guide, lint rulebook or AGENTS.md builder.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0a1522);--ink:light-dark(#0d1b2a,#e6edf5);--mute:light-dark(#506070,#9aabbd);--line:light-dark(#dbe4ee,#1f3247);--card:light-dark(#ffffff,#0f1d2d);--tint:light-dark(#eef4fb,#0d2036);--blue:#3178c6;--deep:light-dark(#1d4f8a,#123a66);--must:light-dark(#c8102e,#ff5d6e);--should:light-dark(#2563a8,#7ab4f5);--may:light-dark(#5d6b78,#a7b4c1);--ed:#0e1a29;--edink:#d8e2ee}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:120px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans",system-ui,sans-serif;overflow-x:clip}
+a{color:var(--should)}
+code,pre,kbd{font-family:"JetBrains Mono",ui-monospace,monospace;font-variant-ligatures:none}
+p code,li code,td code,h3 code,.enf code{font-size:.86em;background:var(--tint);padding:.1em .35em;border-radius:4px;overflow-wrap:anywhere}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.scroll{overflow-x:auto}
+pre{overflow-x:auto;margin:0}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid #f5b700;outline-offset:2px}
+
+/* hero */
+.hero{background:var(--blue);color:#fff}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero h1{font-size:clamp(34px,5vw,52px);line-height:1.05;margin:0 0 14px;font-weight:700;letter-spacing:-.01em}
+.hero p{font-size:17px;max-width:34em;margin:0 0 22px;color:#e4eefb}
+.stats{display:flex;flex-wrap:wrap;gap:12px 28px;margin:0 0 26px;padding:0;list-style:none}
+.stats b{display:block;font-size:34px;line-height:1.1}
+.stats span{font-size:14px;color:#cfe0f5}
+.cta{display:flex;flex-wrap:wrap;gap:10px}
+.btn{border:0;border-radius:8px;min-height:44px;padding:10px 16px;font-weight:600;background:#fff;color:#123a66;text-decoration:none;display:inline-flex;align-items:center}
+.btn.ghost{background:transparent;color:#fff;box-shadow:inset 0 0 0 2px #ffffffa0}
+.editor{background:var(--ed);color:var(--edink);border-radius:14px;box-shadow:0 24px 60px #0a1f3d66;overflow:hidden}
+.editor .bar{display:flex;gap:8px;align-items:center;padding:12px 16px;background:#13243a;font:13px "JetBrains Mono",monospace;color:#9fb3c8}
+.editor .bar i{width:11px;height:11px;border-radius:50%;background:#2c4563}
+.editor .bar span{margin-left:8px}
+.editor figure{margin:0}
+.editor pre{padding:18px 20px;font-size:14px;line-height:1.65}
+.editor .foot{padding:12px 20px;border-top:1px solid #1f3550;font-size:14px;color:#b7c9dc}
+.editor .foot b{color:#7ee2a8}
+
+/* toolbar */
+.tools{background:var(--deep);color:#fff;padding-block:14px;z-index:5}
+@media(min-width:900px){.tools{position:sticky;top:0}}
+.tools .wrap{display:grid;gap:10px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+#q{flex:1 1 260px;font:16px "IBM Plex Sans",sans-serif;min-height:44px;padding:8px 14px;border-radius:8px;border:2px solid transparent;background:#fff;color:#0d1b2a}
+#q:focus{border-color:#f5b700;outline:0}
+.chip{min-height:44px;padding:8px 14px;border-radius:999px;border:2px solid #ffffff55;background:transparent;color:#fff;font-weight:600;font-size:14px}
+.chip[aria-pressed=true]{background:#fff;color:#123a66;border-color:#fff}
+.secnav{display:flex;gap:6px;overflow-x:auto;padding-bottom:2px;scrollbar-width:thin}
+.secnav a{flex:none;color:#dbe8f7;text-decoration:none;font-size:14px;padding:6px 10px;border-radius:6px;background:#ffffff14}
+.secnav a:hover{background:#ffffff2e}
+#count{font-size:14px;color:#cfe0f5;margin-left:auto}
+
+/* rules */
+main .wrap{display:grid;gap:18px}
+.sec{margin-top:26px}
+.sec h2{font-size:clamp(26px,3vw,34px);line-height:1.1;margin:0 0 6px;display:flex;gap:12px;align-items:baseline;flex-wrap:wrap}
+.sec h2 small{font:600 15px "JetBrains Mono",monospace;color:var(--blue)}
+.sec>p,.sec .intro p{color:var(--mute);margin:0 0 10px;max-width:70ch}
+.rule{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:clamp(16px,2.4vw,26px);scroll-margin-top:12px}
+.rule.flash{box-shadow:0 0 0 3px #f5b700}
+.rule header{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin-bottom:6px}
+.rid{font:600 14px "JetBrains Mono",monospace;color:var(--blue);text-decoration:none}
+.lvl{font-size:13px;font-weight:700;padding:2px 10px;border-radius:999px;color:#fff}
+.lvl.MUST{background:var(--must)}.lvl.SHOULD{background:var(--should)}.lvl.MAY{background:var(--may)}
+:root .lvl{color:var(--bg)}
+.rule h3{font-size:clamp(19px,2vw,22px);line-height:1.25;margin:0 0 8px;width:100%}
+.enf{font-size:14px;color:var(--mute);margin:0 0 10px}
+.body>*{max-width:78ch}
+.body p{margin:0 0 12px}
+.body ul,.body ol{margin:0 0 12px;padding-left:22px}
+.body figure,.body .scroll,.body>div{max-width:none}
+.ref{font-family:"JetBrains Mono",monospace;font-size:.86em;text-decoration:none;border-bottom:1px dotted}
+table{border-collapse:collapse;width:100%;margin:0 0 14px;font-size:15px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;background:var(--tint)}
+figure.code{margin:0 0 14px;background:var(--ed);color:var(--edink);border-radius:10px;position:relative}
+figure.code pre{padding:16px 18px;font-size:13.5px;line-height:1.6}
+figure.checked::after{content:"checked by tsc 7";position:absolute;top:8px;right:10px;font:600 11px "JetBrains Mono",monospace;color:#7ee2a8;background:#12301f;padding:2px 8px;border-radius:999px}
+i{font-style:normal}
+.c{color:#7f93a8}.c.x{color:#ffb86b}.s{color:#a8e3a0}.n{color:#f6c177}.k{color:#82b1ff}.t{color:#5fd4d4}
+.bad{text-decoration:underline wavy #ff5d6e;text-decoration-skip-ink:none;text-underline-offset:4px}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.sm{min-height:44px;padding:8px 14px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:14px;font-weight:500}
+.sm[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
+.empty{padding:40px 0;color:var(--mute);font-size:18px}
+mark{background:#ffe27a;color:#0d1b2a;border-radius:2px}
+
+/* pack */
+.pack{background:var(--tint);margin-top:40px}
+.pack .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(20px,4vw,48px)}
+.pack h2,.changes h2{font-size:clamp(28px,3.4vw,40px);line-height:1.08;margin:0 0 12px}
+.pack p{max-width:60ch}
+#packOut{width:100%;min-height:300px;font:13.5px/1.55 "JetBrains Mono",monospace;background:var(--ed);color:var(--edink);border:0;border-radius:12px;padding:16px;resize:vertical}
+.status{font-size:14px;color:var(--mute);min-height:1.5em;margin:8px 0 0}
+.tray{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);background:#0e1a29;color:#fff;border-radius:999px;padding:6px 6px 6px 18px;display:none;gap:10px;align-items:center;box-shadow:0 10px 30px #0006;z-index:9;max-width:calc(100% - 32px)}
+.tray.on{display:flex}
+.tray .btn{min-height:40px}
+.changes .wrap>div{max-width:none}
+footer{background:var(--deep);color:#d6e3f2;font-size:15px}
+footer a{color:#fff}
+@media(max-width:860px){.hero .wrap,.pack .wrap{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font-weight:600}.stack td:empty{display:none}figure.checked::after{display:none}}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="hero band">
+  <div class="wrap">
+    <div>
+      <h1>TypeScript coding guidelines</h1>
+      <p>One rulebook for people who want to know why, and for AI coding agents that need rules they can apply, check and cite. Written for TypeScript&nbsp;7. Every example is type-checked by the real compiler.</p>
+      <ul class="stats" id="stats"></ul>
+      <div class="cta">
+        <a class="btn" href="#agent-pack">Build an agent pack</a>
+        <a class="btn ghost" href="#rules">Browse the rules</a>
+      </div>
+    </div>
+    <div class="editor" aria-label="Example: a compiler-verified rule">
+      <div class="bar"><i></i><i></i><i></i><span>tool-1.ts · strict + noUncheckedIndexedAccess</span></div>
+      <div id="heroCode"></div>
+      <div class="foot"><b>✓ proven</b>: the underlined line must fail to compile, or <code>npm run check</code> fails.</div>
+    </div>
+  </div>
+</header>
+
+<nav class="tools band" aria-label="Filter rules">
+  <div class="wrap">
+    <div class="row">
+      <input id="q" type="search" placeholder="Search rules: any, enum, promise, FLOW-4…" aria-label="Search rules" autocomplete="off">
+      <button class="chip" id="lv-MUST" aria-pressed="false">MUST</button>
+      <button class="chip" id="lv-SHOULD" aria-pressed="false">SHOULD</button>
+      <button class="chip" id="lv-MAY" aria-pressed="false">MAY</button>
+    </div>
+    <div class="row"><div class="secnav" id="secnav"></div><span id="count" aria-live="polite"></span></div>
+  </div>
+</nav>
+
+<main id="rules" class="band"><div class="wrap" id="list"></div></main>
+
+<section class="pack band" id="agent-pack">
+  <div class="wrap">
+    <div>
+      <h2>Give your agent exactly the rules you enforce</h2>
+      <p>Pick rules with <b>Add to pack</b> on any card, or start from a preset. The pack is Markdown with stable rule IDs, ready for <code>AGENTS.md</code>, <code>CLAUDE.md</code>, a system prompt or a review bot. Agents then cite the IDs they apply, so you can check their reasoning.</p>
+      <div class="acts">
+        <button class="sm" id="pMust">All MUST rules</button>
+        <button class="sm" id="pAgent">Agent working agreement</button>
+        <button class="sm" id="pAll">Everything</button>
+        <button class="sm" id="pClear">Clear</button>
+      </div>
+      <p class="status" id="pInfo"></p>
+      <div class="acts">
+        <button class="sm" id="cAgents">Copy full AGENTS.md</button>
+        <button class="sm" id="cTs">Copy reference tsconfig</button>
+      </div>
+    </div>
+    <div>
+      <textarea id="packOut" readonly aria-label="Agent pack Markdown"></textarea>
+      <div class="acts"><button class="btn" id="cPack" style="background:var(--blue);color:#fff">Copy pack</button></div>
+      <p class="status" id="copyStatus" aria-live="polite"></p>
+    </div>
+  </div>
+</section>
+
+<section class="changes band" id="changes">
+  <div class="wrap">
+    <h2>What changed since the 2021 edition</h2>
+    <div id="changesBody"></div>
+  </div>
+</section>
+
+<footer class="band">
+  <div class="wrap">Generated from <code>TypeScriptCodingGuidelines.md</code> · MIT licensed · Edition <span id="ed"></span>. The Markdown is the source of truth; this page is rebuilt with <code>npm run build:site</code>.</div>
+</footer>
+
+<div class="tray" id="tray" role="status"><span id="trayText"></span><a class="btn" href="#agent-pack">Open pack</a></div>
+
+<script>
+{
+const D = /*__DATA__*/null;
+const $ = (s) => document.querySelector(s);
+const store = { get(k, d) { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} } };
+const esc = (s) => s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+const slug = (id) => id.toLowerCase();
+const plain = Object.fromEntries(D.rules.map((r) => { const t = document.createElement("div"); t.innerHTML = r.html; return [r.id, `${r.id} ${r.title} ${r.level} ${t.textContent}`.toLowerCase()]; }));
+
+const state = { q: "", levels: new Set(), pack: new Set(store.get("tscg-pack", []).filter((id) => plain[id])) };
+
+const count = (lv) => D.rules.filter((r) => r.level === lv).length;
+$("#stats").innerHTML = [[D.rules.length, "rules"], [count("MUST"), "MUST"], [D.exampleCount, "compiler-checked examples"], [D.sections.length, "sections"]]
+  .map(([n, l]) => `<li><b>${n}</b><span>${l}</span></li>`).join("");
+$("#ed").textContent = D.edition;
+const hero = D.rules.find((r) => r.id === "TOOL-1");
+$("#heroCode").innerHTML = hero.html.match(/<figure[\s\S]*?<\/figure>/)[0];
+$("#changesBody").innerHTML = D.changes;
+$("#secnav").innerHTML = D.sections.map((s) => `<a href="#sec-${slug(s.key)}">${s.key}</a>`).join("");
+
+function card(r) {
+  const on = state.pack.has(r.id);
+  return `<article class="rule" id="${slug(r.id)}" data-id="${r.id}">
+    <header><a class="rid" href="#${slug(r.id)}">${r.id}</a><span class="lvl ${r.level}">${r.level}</span>${r.note ? `<span class="enf">${esc(r.note)}</span>` : ""}
+    <h3>${r.titleHtml}</h3></header>
+    ${r.enforcedHtml ? `<p class="enf">Enforced by: ${r.enforcedHtml}</p>` : ""}
+    <div class="body">${r.html}</div>
+    <div class="acts"><button class="sm" data-pack="${r.id}" aria-pressed="${on}">${on ? "In pack ✓" : "Add to pack"}</button><button class="sm" data-link="${r.id}">Copy link</button></div>
+  </article>`;
+}
+
+function render() {
+  const q = state.q.trim().toLowerCase();
+  const words = q.split(/\s+/).filter(Boolean);
+  const match = (r) => (state.levels.size === 0 || state.levels.has(r.level)) && words.every((w) => plain[r.id].includes(w));
+  let shown = 0;
+  const html = D.sections.map((s) => {
+    const rs = D.rules.filter((r) => r.section === s.key && match(r));
+    shown += rs.length;
+    if (rs.length === 0) return "";
+    return `<section class="sec" id="sec-${slug(s.key)}"><h2><small>${s.key}</small>${esc(s.title)}</h2>${s.intro ? `<div class="intro">${s.intro}</div>` : ""}</section>${rs.map(card).join("")}`;
+  }).join("");
+  $("#list").innerHTML = html || `<p class="empty">No rule matches “${esc(state.q)}”. Try a rule ID such as TYPE-2, or a word like promise.</p>`;
+  $("#count").textContent = `${shown} of ${D.rules.length} rules`;
+}
+
+function packText() {
+  const chosen = D.rules.filter((r) => state.pack.has(r.id));
+  if (chosen.length === 0) return "";
+  const bySec = D.sections.map((s) => [s, chosen.filter((r) => r.section === s.key)]).filter(([, rs]) => rs.length);
+  return [
+    `# TypeScript rules`,
+    ``,
+    `From the TypeScript Coding Guidelines, edition ${D.edition}. Cite rule IDs when you apply them.`,
+    `MUST = required unless justified in a comment. SHOULD = default; state the reason when you deviate.`,
+    ...bySec.flatMap(([s, rs]) => [``, `## ${s.key}: ${s.title}`, ...rs.map((r) => `- **${r.id}** [${r.level}] ${r.title}.${r.summary ? ` ${r.summary}` : ""}`)]),
+    ``,
+  ].join("\n");
+}
+
+function syncPack() {
+  store.set("tscg-pack", [...state.pack]);
+  $("#packOut").value = packText() || "Your pack is empty. Add rules from the cards above, or start from a preset.";
+  const n = state.pack.size;
+  $("#pInfo").textContent = n ? `${n} rule${n === 1 ? "" : "s"} selected · about ${Math.round(packText().length / 4).toLocaleString()} tokens` : "No rules selected yet.";
+  $("#trayText").textContent = `${n} rule${n === 1 ? "" : "s"} in your agent pack`;
+  $("#tray").classList.toggle("on", n > 0);
+}
+
+async function copy(text, label) {
+  try {
+    await navigator.clipboard.writeText(text);
+    $("#copyStatus").textContent = `Copied ${label}.`;
+  } catch {
+    $("#packOut").value = text;
+    $("#packOut").select();
+    $("#copyStatus").textContent = `Copying was blocked. The text is selected: press Ctrl+C or ⌘C.`;
+  }
+}
+
+$("#q").addEventListener("input", (e) => { state.q = e.target.value; render(); });
+for (const lv of ["MUST", "SHOULD", "MAY"]) {
+  $(`#lv-${lv}`).addEventListener("click", (e) => {
+    state.levels.has(lv) ? state.levels.delete(lv) : state.levels.add(lv);
+    e.currentTarget.setAttribute("aria-pressed", String(state.levels.has(lv)));
+    render();
+  });
+}
+$("#list").addEventListener("click", (e) => {
+  const p = e.target.closest("[data-pack]");
+  if (p) {
+    const id = p.dataset.pack;
+    state.pack.has(id) ? state.pack.delete(id) : state.pack.add(id);
+    p.setAttribute("aria-pressed", String(state.pack.has(id)));
+    p.textContent = state.pack.has(id) ? "In pack ✓" : "Add to pack";
+    syncPack();
+  }
+  const l = e.target.closest("[data-link]");
+  if (l) {
+    const url = `${location.href.split("#")[0]}#${slug(l.dataset.link)}`;
+    navigator.clipboard.writeText(url).then(() => { l.textContent = "Link copied"; }, () => { l.textContent = `#${slug(l.dataset.link)}`; });
+  }
+});
+const preset = (f) => { state.pack = new Set(D.rules.filter(f).map((r) => r.id)); render(); syncPack(); };
+$("#pMust").addEventListener("click", () => preset((r) => r.level === "MUST"));
+$("#pAgent").addEventListener("click", () => preset((r) => r.section === "AGENT"));
+$("#pAll").addEventListener("click", () => preset(() => true));
+$("#pClear").addEventListener("click", () => preset(() => false));
+$("#cPack").addEventListener("click", () => { const t = packText(); if (t) copy(t, "the pack"); else $("#copyStatus").textContent = "Add some rules first."; });
+$("#cAgents").addEventListener("click", () => copy(D.agentsMd, "AGENTS.md"));
+$("#cTs").addEventListener("click", () => copy(D.tsconfig, "tsconfig.base.json"));
+
+function go() {
+  const id = location.hash.slice(1);
+  if (!/^[a-z]+-\d+$/.test(id)) return;
+  if (!document.getElementById(id)) { state.q = ""; state.levels.clear(); $("#q").value = ""; document.querySelectorAll(".chip").forEach((c) => c.setAttribute("aria-pressed", "false")); render(); }
+  const el = document.getElementById(id);
+  if (!el) return;
+  const jump = () => el.scrollIntoView({ block: "start", behavior: "instant" });
+  jump();
+  document.fonts?.ready.then(jump);
+  el.classList.add("flash");
+  setTimeout(() => el.classList.remove("flash"), 1600);
+}
+window.addEventListener("hashchange", go);
+
+render();
+syncPack();
+go();
+}
+</script>
+</body>
+</html>

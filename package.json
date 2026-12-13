@@ -1,0 +1,19 @@
+{
+  "name": "typescript-coding-guidelines",
+  "version": "2026.12.0",
+  "private": true,
+  "description": "TypeScript coding guidelines for people and AI agents, with compiler-checked examples.",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "check": "node scripts/check-examples.mjs",
+    "build:site": "node scripts/build-site.mjs"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "typescript": "^7.0.2"
+  },
+  "engines": {
+    "node": ">=22.18"
+  }
+}
