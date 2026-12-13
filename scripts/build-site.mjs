@@ -64,7 +64,8 @@ function render(src) {
       i++;
       const code = body.join("\n");
       const checked = /^(ts|typescript)$/.test(fence[1]) && !fence[2].includes("no-check");
-      html.push(`<figure class="code${checked ? " checked" : ""}"><pre><code>${highlight(code)}</code></pre></figure>`);
+      const label = checked ? `<span class="ok">✓ checked by tsc 7</span>` : `<span>${esc(fence[1] || "text")}</span>`;
+      html.push(`<figure class="code"><div class="fh">${label}<button class="cp" type="button">Copy</button></div><pre><code>${highlight(code)}</code></pre></figure>`);
       continue;
     }
     if (line.startsWith("|")) {
