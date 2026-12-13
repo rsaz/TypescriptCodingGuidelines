@@ -1,0 +1,49 @@
+name: Propose a new rule
+description: Suggest a rule that is missing from the guidelines.
+title: "[New rule] "
+labels: ["rule: proposal"]
+body:
+  - type: markdown
+    attributes:
+      value: Thanks! A good proposal names the bug the rule prevents and shows how a tool could enforce it.
+  - type: dropdown
+    id: section
+    attributes:
+      label: Section
+      options: [TOOL, NAME, DECL, TYPE, MODEL, ASSERT, FLOW, FN, ERR, ASYNC, MOD, CLASS, DATA, SEC, DOC, AGENT, "New section"]
+    validations:
+      required: true
+  - type: dropdown
+    id: level
+    attributes:
+      label: Proposed level
+      options: [MUST, SHOULD, MAY]
+    validations:
+      required: true
+  - type: input
+    id: title
+    attributes:
+      label: Rule title
+      placeholder: "Use `Object.hasOwn` instead of `hasOwnProperty`"
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why
+      description: The bug, risk or cost this rule prevents. Links and measurements help.
+    validations:
+      required: true
+  - type: textarea
+    id: example
+    attributes:
+      label: Example
+      description: A "do" and a "don't". Mark lines that must fail with `// @ts-expect-error`.
+      render: ts
+    validations:
+      required: true
+  - type: input
+    id: enforcement
+    attributes:
+      label: Enforcement
+      placeholder: "Compiler flag or lint rule, e.g. @typescript-eslint/prefer-nullish-coalescing"

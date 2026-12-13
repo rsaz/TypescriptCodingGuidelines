@@ -4,326 +4,531 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>TypeScript coding guidelines</title>
-<meta name="claude:search" content="An interactive rulebook of TypeScript coding guidelines for people and AI coding agents, targeting TypeScript 7. Search and filter rules by level and section, read compiler-checked do and don't examples, and assemble a pack of rules to paste into an agent's instructions. Looks like a blue reference manual with dark code editor panels; also known as a style guide, lint rulebook or AGENTS.md builder.">
+<meta name="claude:search" content="An interactive rulebook of TypeScript coding guidelines for people and AI coding agents, targeting TypeScript 7. Explore 94 rules with a sidebar and command palette, read compiler-checked do and don't examples, and build a pack of rules to paste into an agent's instructions. Looks like a modern developer documentation site in TypeScript blue with dark code editors; also known as a style guide, lint rulebook or AGENTS.md builder.">
 <meta name="description" content="TypeScript coding guidelines for people and AI agents: 94 rules with stable IDs, compiler-checked examples, and an agent-pack builder. Written for TypeScript 7.">
 <meta property="og:title" content="TypeScript coding guidelines">
 <meta property="og:description" content="94 rules with stable IDs and compiler-checked examples, for people and AI coding agents. Written for TypeScript 7.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://rsaz.github.io/TypescriptCodingGuidelines/">
+<meta property="og:image" content="https://rsaz.github.io/TypescriptCodingGuidelines/og.png">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#3178c6">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%233178c6'/%3E%3Cpath d='M18 22h12M24 22v22M36 44c2 2 12 3 12-4s-12-5-12-11 9-6 12-3' stroke='%23fff' stroke-width='5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%233178c6'/%3E%3Cpath d='M16 24h14M23 24v22M48 27c-3-3-12-3-12 3s12 5 12 11-10 6-13 3' stroke='%23fff' stroke-width='5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0a1522);--ink:light-dark(#0d1b2a,#e6edf5);--mute:light-dark(#506070,#9aabbd);--line:light-dark(#dbe4ee,#1f3247);--card:light-dark(#ffffff,#0f1d2d);--tint:light-dark(#eef4fb,#0d2036);--blue:#3178c6;--deep:light-dark(#1d4f8a,#123a66);--must:light-dark(#c8102e,#ff5d6e);--should:light-dark(#2563a8,#7ab4f5);--may:light-dark(#5d6b78,#a7b4c1);--ed:#0e1a29;--edink:#d8e2ee}
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#08111d);--ink:light-dark(#0b1726,#e7eef7);--mute:light-dark(#5a6b7d,#94a6ba);--line:light-dark(#e3e9f1,#1a2a3d);
+--soft:light-dark(#f3f7fc,#0c1827);--card:light-dark(#ffffff,#0b1625);--blue:#3178c6;--blue2:#235a97;--sky:light-dark(#e8f1fb,#10243b);
+--must:light-dark(#d1243b,#ff6b7a);--should:light-dark(#2f6fbf,#7fb2f0);--may:light-dark(#6b7a8c,#a3b1c2);--ok:#3fbf7f;
+--ed:#0a1420;--ed2:#101e30;--edink:#d6e1ee;--mono:"Geist Mono",ui-monospace,SFMono-Regular,Menlo,monospace;--ease:cubic-bezier(.2,.8,.2,1)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:120px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans",system-ui,sans-serif;overflow-x:clip}
+html{scroll-padding-top:84px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Geist,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
 a{color:var(--should)}
-code,pre,kbd{font-family:"JetBrains Mono",ui-monospace,monospace;font-variant-ligatures:none}
-p code,li code,td code,h3 code,.enf code{font-size:.86em;background:var(--tint);padding:.1em .35em;border-radius:4px;overflow-wrap:anywhere}
-.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
-.wrap{max-width:1240px;margin:0 auto}
-.scroll{overflow-x:auto}
+code,pre,kbd{font-family:var(--mono);font-variant-ligatures:none}
 pre{overflow-x:auto;margin:0}
-button{font:inherit;cursor:pointer}
-:focus-visible{outline:3px solid #f5b700;outline-offset:2px}
+button{font:inherit;cursor:pointer;color:inherit}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px))}
+.band{padding-block:clamp(48px,7vw,104px)}
+h2.big{font-size:clamp(30px,4vw,46px);line-height:1.05;letter-spacing:-.025em;margin:0 0 14px;font-weight:700}
+.lede{font-size:18px;color:var(--mute);max-width:60ch;margin:0 0 28px}
+p code,li code,td code,h3 code,.enf code{font-size:.85em;background:var(--sky);padding:.12em .38em;border-radius:5px;overflow-wrap:anywhere}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:10px 18px;border-radius:10px;border:0;font-weight:600;text-decoration:none;transition:transform .2s var(--ease),box-shadow .2s,background-color .2s,color .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn:active{transform:scale(.97)}
+.btn.pri{background:#fff;color:#123a66;box-shadow:0 6px 20px #06204a40}
+.btn.pri:hover{box-shadow:0 12px 30px #06204a55}
+.btn.sec{background:#ffffff1f;color:#fff;box-shadow:inset 0 0 0 1px #ffffff55}
+.btn.sec:hover{background:#ffffff33}
+
+/* top bar */
+.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 78%,transparent);backdrop-filter:saturate(1.6) blur(14px);-webkit-backdrop-filter:saturate(1.6) blur(14px);border-bottom:1px solid transparent;transition:border-color .3s}
+.top.scrolled{border-bottom-color:var(--line)}
+.top .wrap{display:flex;align-items:center;gap:18px;height:64px}
+.brand{display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;font-weight:700;letter-spacing:-.01em;flex:none}
+.brand svg{width:30px;height:30px;flex:none}
+.brand small{font:500 12px var(--mono);color:var(--mute);border:1px solid var(--line);border-radius:999px;padding:1px 8px}
+.links{display:flex;gap:4px;margin-left:8px}
+.links a{color:var(--mute);text-decoration:none;font-size:15px;font-weight:500;padding:8px 10px;border-radius:8px;transition:color .2s,background-color .2s}
+.links a:hover{color:var(--ink);background:var(--soft)}
+.sp{flex:1}
+.kbtn{display:flex;align-items:center;gap:10px;min-height:40px;padding:6px 8px 6px 12px;border-radius:10px;border:1px solid var(--line);background:var(--soft);color:var(--mute);font-size:14px;min-width:220px;transition:border-color .2s}
+.kbtn:hover{border-color:var(--blue)}
+.kbtn span{flex:1;text-align:left}
+kbd{font:500 12px var(--mono);border:1px solid var(--line);background:var(--bg);border-radius:6px;padding:2px 6px;color:var(--mute)}
+.gh{display:flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:10px;color:var(--ink);border:1px solid var(--line);transition:border-color .2s}
+.gh:hover{border-color:var(--blue)}
+.gh svg{width:20px;height:20px}
+@media(max-width:980px){.links{display:none}}
+@media(max-width:640px){.kbtn{min-width:0;width:40px;justify-content:center;padding:0}.kbtn span,.kbtn kbd{display:none}.brand small{display:none}}
 
 /* hero */
-.hero{background:var(--blue);color:#fff}
-.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(24px,4vw,56px);align-items:center}
-.hero h1{font-size:clamp(34px,5vw,52px);line-height:1.05;margin:0 0 14px;font-weight:700;letter-spacing:-.01em}
-.hero p{font-size:17px;max-width:34em;margin:0 0 22px;color:#e4eefb}
-.stats{display:flex;flex-wrap:wrap;gap:12px 28px;margin:0 0 26px;padding:0;list-style:none}
-.stats b{display:block;font-size:34px;line-height:1.1}
+.hero{position:relative;background:linear-gradient(160deg,#3a83d1 0%,#3178c6 45%,#2a69b0 100%);color:#fff;overflow:hidden;isolation:isolate}
+.grid{position:absolute;inset:0;z-index:-1;background-image:linear-gradient(#ffffff14 1px,transparent 1px),linear-gradient(90deg,#ffffff14 1px,transparent 1px);background-size:48px 48px;mask-image:radial-gradient(80% 70% at 70% 30%,#000 30%,transparent 80%);-webkit-mask-image:radial-gradient(80% 70% at 70% 30%,#000 30%,transparent 80%)}
+.glow{position:absolute;z-index:-1;width:620px;height:620px;border-radius:50%;background:radial-gradient(circle,#7cc0ff66,transparent 65%);right:-120px;top:-160px}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center;padding-block:clamp(44px,6vw,88px) clamp(56px,8vw,112px)}
+.pill{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:500;background:#ffffff1f;box-shadow:inset 0 0 0 1px #ffffff40;border-radius:999px;padding:5px 14px 5px 6px;margin-bottom:22px;color:#fff;text-decoration:none}
+.pill b{background:#fff;color:#235a97;border-radius:999px;padding:1px 9px;font-size:12px}
+.hero h1{font-size:clamp(38px,5.4vw,62px);line-height:1.02;letter-spacing:-.035em;margin:0 0 20px;font-weight:800;text-wrap:balance}
+.hero .sub{font-size:clamp(17px,1.6vw,19px);line-height:1.55;color:#e3eefb;max-width:34em;margin:0 0 30px}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:36px}
+.stats{display:flex;flex-wrap:wrap;gap:14px 36px;margin:0;padding:0;list-style:none}
+.stats b{display:block;font:700 34px/1.05 Geist,sans-serif;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
 .stats span{font-size:14px;color:#cfe0f5}
-.cta{display:flex;flex-wrap:wrap;gap:10px}
-.btn{border:0;border-radius:8px;min-height:44px;padding:10px 16px;font-weight:600;background:#fff;color:#123a66;text-decoration:none;display:inline-flex;align-items:center}
-.btn.ghost{background:transparent;color:#fff;box-shadow:inset 0 0 0 2px #ffffffa0}
-.editor{background:var(--ed);color:var(--edink);border-radius:14px;box-shadow:0 24px 60px #0a1f3d66;overflow:hidden}
-.editor .bar{display:flex;gap:8px;align-items:center;padding:12px 16px;background:#13243a;font:13px "JetBrains Mono",monospace;color:#9fb3c8}
-.editor .bar i{width:11px;height:11px;border-radius:50%;background:#2c4563}
-.editor .bar span{margin-left:8px}
-.editor figure{margin:0}
-.editor pre{padding:18px 20px;font-size:14px;line-height:1.65}
-.editor .foot{padding:12px 20px;border-top:1px solid #1f3550;font-size:14px;color:#b7c9dc}
-.editor .foot b{color:#7ee2a8}
-
-/* toolbar */
-.tools{background:var(--deep);color:#fff;padding-block:14px;z-index:5}
-@media(min-width:900px){.tools{position:sticky;top:0}}
-.tools .wrap{display:grid;gap:10px}
-.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-#q{flex:1 1 260px;font:16px "IBM Plex Sans",sans-serif;min-height:44px;padding:8px 14px;border-radius:8px;border:2px solid transparent;background:#fff;color:#0d1b2a}
-#q:focus{border-color:#f5b700;outline:0}
-.chip{min-height:44px;padding:8px 14px;border-radius:999px;border:2px solid #ffffff55;background:transparent;color:#fff;font-weight:600;font-size:14px}
-.chip[aria-pressed=true]{background:#fff;color:#123a66;border-color:#fff}
-.secnav{flex:1 1 0;display:flex;gap:6px;overflow-x:auto;padding-bottom:2px;scrollbar-width:none}
-.secnav a{flex:none;color:#dbe8f7;text-decoration:none;font-size:14px;padding:6px 10px;border-radius:6px;background:#ffffff14}
-.secnav a:hover{background:#ffffff2e}
-#count{font-size:14px;color:#cfe0f5;margin-left:auto}
-
-/* rules */
-main .wrap{display:grid;gap:18px}
-.sec{margin-top:26px}
-.sec h2{font-size:clamp(26px,3vw,34px);line-height:1.1;margin:0 0 6px;display:flex;gap:12px;align-items:baseline;flex-wrap:wrap}
-.sec h2 small{font:600 15px "JetBrains Mono",monospace;color:var(--blue)}
-.sec>p,.sec .intro p{color:var(--mute);margin:0 0 10px;max-width:70ch}
-.rule{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:clamp(16px,2.4vw,26px);scroll-margin-top:12px}
-.rule.flash{outline:3px solid #f5b700;outline-offset:2px}
-.rule header{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin-bottom:6px}
-.rid{font:600 14px "JetBrains Mono",monospace;color:var(--blue);text-decoration:none}
-.lvl{font-size:13px;font-weight:700;padding:2px 10px;border-radius:999px;color:#fff}
-.lvl.MUST{background:var(--must)}.lvl.SHOULD{background:var(--should)}.lvl.MAY{background:var(--may)}
-:root .lvl{color:var(--bg)}
-.rule h3{font-size:clamp(19px,2vw,22px);line-height:1.25;margin:0 0 8px;width:100%}
-.enf{font-size:14px;color:var(--mute);margin:0 0 10px}
-.body>*{max-width:78ch}
-.body p{margin:0 0 12px}
-.body ul,.body ol{margin:0 0 12px;padding-left:22px}
-.body figure,.body .scroll,.body>div{max-width:none}
-.ref{font-family:"JetBrains Mono",monospace;font-size:.86em;text-decoration:none;border-bottom:1px dotted}
-table{border-collapse:collapse;width:100%;margin:0 0 14px;font-size:15px}
-th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
-th{font-weight:600;background:var(--tint)}
-figure.code{margin:0 0 14px;background:var(--ed);color:var(--edink);border-radius:10px;position:relative}
-figure.code pre{padding:16px 18px;font-size:13.5px;line-height:1.6}
-figure.code{overflow:hidden}
-.fh{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:6px 8px 6px 16px;background:#13243a;font:600 12px "JetBrains Mono",monospace;color:#8ea4ba}
-.fh .ok{color:#7ee2a8}
-.cp{min-height:32px;padding:4px 12px;border-radius:6px;border:1px solid #2c4563;background:transparent;color:#d8e2ee;font:600 12px "JetBrains Mono",monospace}
-.cp:hover{background:#1d3350}
-.cp.done{color:#7ee2a8;border-color:#2f6b4a}
-i{font-style:normal}
-.c{color:#7f93a8}.c.x{color:#ffb86b}.s{color:#a8e3a0}.n{color:#f6c177}.k{color:#82b1ff}.t{color:#5fd4d4}
-.bad{text-decoration:underline wavy #ff5d6e;text-decoration-skip-ink:none;text-underline-offset:4px}
-.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
-.sm{min-height:44px;padding:8px 14px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:14px;font-weight:500}
-.sm[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
-.empty{padding:40px 0;color:var(--mute);font-size:18px}
-mark{background:#ffe27a;color:#0d1b2a;border-radius:2px}
-
-/* pack */
-.pack{background:var(--tint);margin-top:40px}
-.pack .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(20px,4vw,48px)}
-.pack h2,.changes h2{font-size:clamp(28px,3.4vw,40px);line-height:1.08;margin:0 0 12px}
-.pack p{max-width:60ch}
-#packOut{width:100%;min-height:300px;font:13.5px/1.55 "JetBrains Mono",monospace;background:var(--ed);color:var(--edink);border:0;border-radius:12px;padding:16px;resize:vertical}
-.status{font-size:14px;color:var(--mute);min-height:1.5em;margin:8px 0 0}
-.tray{position:fixed;left:50%;bottom:16px;transform:translate(-50%,140%);opacity:0;visibility:hidden;background:#0e1a29;color:#fff;border-radius:999px;padding:6px 6px 6px 18px;display:flex;gap:10px;align-items:center;box-shadow:0 10px 30px #0006;z-index:9;max-width:calc(100% - 32px);transition:transform .35s cubic-bezier(.2,.9,.3,1.2),opacity .25s,visibility .35s}
-.tray.on{transform:translate(-50%,0);opacity:1;visibility:visible}
-.tray .btn{min-height:40px}
-.changes .wrap>div{max-width:none}
-footer{background:var(--deep);color:#d6e3f2;font-size:15px}
-footer a{color:#fff}
-@media(max-width:860px){.hero .wrap,.pack .wrap{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:600px){.glyphs{display:none}table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font-weight:600}.stack td:empty{display:none}}
-/* polish */
-.hero{position:relative;overflow:hidden;isolation:isolate}
-.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(55% 75% at 88% 18%,#5aa0e8 0,transparent 62%),radial-gradient(45% 60% at 6% 105%,#245c9c 0,transparent 70%)}
-.glyphs{position:absolute;inset:0;z-index:-1;pointer-events:none;font:600 clamp(18px,2.2vw,30px) "JetBrains Mono",monospace;color:#ffffff1a;font-variant-ligatures:none}
-.glyphs span{position:absolute;left:var(--x);top:var(--y)}
-.editor .bar button{margin-left:auto;min-height:32px;padding:4px 12px;border-radius:6px;border:1px solid #2c4563;background:transparent;color:#9fb3c8;font:600 12px "JetBrains Mono",monospace}
-.editor .bar button:hover{color:#fff;background:#1d3350}
-.editor .ln{display:block;min-height:1.65em;white-space:pre}
+.proof{position:relative;padding-bottom:170px}
+.win{background:var(--ed);color:var(--edink);border-radius:16px;box-shadow:0 30px 80px #04183a70,0 0 0 1px #ffffff14;overflow:hidden}
+.win .bar{display:flex;gap:8px;align-items:center;height:44px;padding:0 14px;background:var(--ed2);font:500 13px var(--mono);color:#8fa5bc}
+.win .bar i{width:11px;height:11px;border-radius:50%;flex:none}
+.win .bar i:nth-child(1){background:#ff5f57aa}.win .bar i:nth-child(2){background:#febc2eaa}.win .bar i:nth-child(3){background:#28c840aa}
+.win .bar span{margin-left:8px}
+.win .bar button#replay{margin-left:auto;min-height:30px;padding:3px 10px;border-radius:7px;border:1px solid #2a3f59;background:transparent;color:#9fb3c8;font:500 12px var(--mono)}
+.win .bar button#replay:hover{color:#fff;border-color:#4a6a8f}
+.editor pre{padding:18px 20px 22px;font-size:14px;line-height:1.7}
 .editor .fh{display:none}
-.btn,.sm,.chip,.secnav a{transition:background-color .2s,color .2s,border-color .2s,transform .15s,box-shadow .2s}
-.btn:hover{transform:translateY(-2px);box-shadow:0 8px 20px #0a1f3d40}
-.btn:active,.sm:active,.chip:active{transform:scale(.97)}
-.sm:hover{border-color:var(--blue)}
-.secnav a.on{background:#fff;color:#123a66}
-.secnav a small{opacity:.7;margin-left:4px;font-size:12px}
-.rule{transition:border-color .25s,box-shadow .25s,transform .25s}
-.rule:hover{border-color:color-mix(in srgb,var(--blue) 55%,var(--line));box-shadow:0 10px 30px color-mix(in srgb,var(--blue) 12%,transparent)}
-.progress{position:absolute;left:0;bottom:0;height:3px;width:100%;background:#f5b700;transform-origin:0 50%;transform:scaleX(0)}
-.tools{position:relative}
-kbd{font-size:12px;padding:1px 6px;border-radius:4px;border:1px solid #ffffff55;color:#dbe8f7}
-.hint{font-size:13px;color:#cfe0f5}
-@media(max-width:700px){.hint{display:none}}
+.editor figure{margin:0}
+.ln{display:block;min-height:1.7em;white-space:pre}
+.term{position:absolute;right:-18px;bottom:0;width:min(420px,86%);font:13px/1.7 var(--mono)}
+.term .out{padding:12px 16px 14px;min-height:158px}
+.term .out div{white-space:pre-wrap}
+.term .p{color:#7fb2f0}.term .g{color:#5fd99a}.term .m{color:#7f93a8}
+.meter{display:inline-block;width:120px;height:8px;border-radius:4px;background:#1c2d42;vertical-align:middle;overflow:hidden;margin-right:8px}
+.meter i{display:block;height:100%;width:0;background:linear-gradient(90deg,#3fbf7f,#7ee2a8);border-radius:4px}
+.caret{display:inline-block;width:8px;height:1.1em;background:#7fb2f0;vertical-align:-3px;margin-left:2px}
+
+/* section map */
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,232px),1fr));gap:14px}
+.tile{display:block;text-decoration:none;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 18px 16px;transition:transform .25s var(--ease),border-color .25s,box-shadow .25s}
+.tile:hover{transform:translateY(-4px);border-color:color-mix(in srgb,var(--blue) 60%,var(--line));box-shadow:0 16px 36px color-mix(in srgb,var(--blue) 14%,transparent)}
+.tile code{font:600 13px var(--mono);color:var(--blue)}
+.tile h3{font-size:18px;line-height:1.25;margin:4px 0 14px;letter-spacing:-.01em}
+.lvbar{display:flex;height:6px;border-radius:3px;overflow:hidden;background:var(--soft);gap:2px}
+.lvbar i{display:block;height:100%}
+.lvbar .MUST{background:var(--must)}.lvbar .SHOULD{background:var(--should)}.lvbar .MAY{background:var(--may)}
+.tile small{display:block;margin-top:8px;font-size:13px;color:var(--mute)}
+
+/* explorer */
+.explore{background:var(--soft);border-block:1px solid var(--line)}
+.ex{display:grid;grid-template-columns:300px minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:start}
+.side{position:sticky;top:80px;max-height:calc(100vh - 96px);display:flex;flex-direction:column;gap:12px}
+.search{position:relative}
+.search input{width:100%;min-height:46px;font:16px Geist,sans-serif;padding:10px 14px 10px 40px;border-radius:11px;border:1px solid var(--line);background:var(--card);color:var(--ink);transition:border-color .2s,box-shadow .2s}
+.search input:focus{outline:0;border-color:var(--blue);box-shadow:0 0 0 4px color-mix(in srgb,var(--blue) 22%,transparent)}
+.search svg{position:absolute;left:13px;top:50%;width:17px;height:17px;transform:translateY(-50%);color:var(--mute)}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;background:var(--card);border:1px solid var(--line);border-radius:11px;padding:4px}
+.seg button{min-height:38px;border:0;border-radius:8px;background:transparent;font-size:13px;font-weight:600;color:var(--mute);transition:background-color .2s,color .2s}
+.seg button[aria-pressed=true]{color:var(--bg)}
+.seg #lv-MUST[aria-pressed=true]{background:var(--must)}.seg #lv-SHOULD[aria-pressed=true]{background:var(--should)}.seg #lv-MAY[aria-pressed=true]{background:var(--may)}
+.count{font-size:13px;color:var(--mute);display:flex;justify-content:space-between;min-height:20px}
+.count button{border:0;background:none;color:var(--should);font-size:13px;padding:0}
+.tree{overflow-y:auto;overscroll-behavior:contain;padding-right:6px;margin-right:-6px;scrollbar-width:thin}
+.tg{margin-bottom:6px}
+.tsec{display:flex;gap:8px;align-items:baseline;padding:8px 10px;border-radius:8px;text-decoration:none;color:var(--ink);font-weight:600;font-size:14px}
+.tsec code{font:600 12px var(--mono);color:var(--blue);width:52px;flex:none}
+.tsec:hover{background:var(--card)}
+.tree ol{list-style:none;margin:0 0 4px 16px;padding:0 0 0 10px;border-left:1px solid var(--line)}
+.tree li a{display:flex;gap:8px;align-items:baseline;padding:4px 8px;border-radius:7px;text-decoration:none;color:var(--mute);font-size:13.5px;position:relative;transition:color .15s,background-color .15s}
+.tree li a code{font:500 11.5px var(--mono);flex:none;width:72px;white-space:nowrap;color:inherit;opacity:.8}
+.tree li a span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tree li a:hover{color:var(--ink);background:var(--card)}
+.tree li a.on{color:var(--blue);background:var(--card);font-weight:600}
+.tree li a.on::before{content:"";position:absolute;left:-11px;top:6px;bottom:6px;width:2px;border-radius:2px;background:var(--blue)}
+.chips{display:none;gap:6px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+.chips a{flex:none;font:600 13px var(--mono);text-decoration:none;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:8px 12px}
+@media(max-width:960px){.ex{grid-template-columns:minmax(0,1fr)}.side{position:static;max-height:none}.tree{display:none}.chips{display:flex}}
+
+.rules{display:grid;gap:16px}
+.sech{padding-top:20px}
+.sech:first-child{padding-top:0}
+.sech h2{font-size:clamp(24px,2.6vw,32px);line-height:1.1;letter-spacing:-.02em;margin:0 0 6px;display:flex;gap:12px;align-items:baseline;flex-wrap:wrap}
+.sech h2 code{font:600 14px var(--mono);color:var(--blue)}
+.sech p{color:var(--mute);margin:0;max-width:70ch}
+.rule{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:clamp(18px,2.6vw,30px);scroll-margin-top:24px;transition:border-color .25s,box-shadow .25s}
+.rule:hover{border-color:color-mix(in srgb,var(--blue) 40%,var(--line));box-shadow:0 14px 40px color-mix(in srgb,var(--blue) 9%,transparent)}
+.rule.flash{outline:3px solid color-mix(in srgb,var(--blue) 70%,transparent);outline-offset:3px}
+.rh{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;margin-bottom:10px}
+.rid{font:600 13.5px var(--mono);color:var(--blue);text-decoration:none}
+.lvl{font-size:12px;font-weight:700;letter-spacing:.02em;padding:2px 10px;border-radius:999px;color:var(--bg)}
+.lvl.MUST{background:var(--must)}.lvl.SHOULD{background:var(--should)}.lvl.MAY{background:var(--may)}
+.ex-n{font:500 12px var(--mono);color:var(--ok)}
+.note{font-size:13px;color:var(--mute)}
+.ra{margin-left:auto;display:flex;gap:6px}
+.ib{min-height:36px;display:inline-flex;align-items:center;gap:6px;padding:4px 12px;border-radius:9px;border:1px solid var(--line);background:var(--bg);font-size:13px;font-weight:600;color:var(--mute);transition:all .2s}
+.ib:hover{color:var(--ink);border-color:var(--blue)}
+.ib[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
+.rule h3{font-size:clamp(19px,2vw,23px);line-height:1.25;letter-spacing:-.015em;margin:0 0 8px}
+.enf{font-size:14px;color:var(--mute);margin:0 0 14px}
+.body>*{max-width:76ch}
+.body p{margin:0 0 14px}
+.body ul,.body ol{margin:0 0 14px;padding-left:22px}
+.body figure,.body>div{max-width:none}
+.ref{font:500 .85em var(--mono);text-decoration:none;border-bottom:1px dashed currentColor}
+table{border-collapse:collapse;width:100%;margin:0 0 16px;font-size:14.5px}
+th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;background:var(--soft)}
+.scroll{overflow-x:auto}
+figure.code{margin:0 0 16px;background:var(--ed);color:var(--edink);border-radius:12px;overflow:hidden}
+.fh{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:5px 8px 5px 16px;background:var(--ed2);font:500 12px var(--mono);color:#8ea4ba}
+.fh .ok{color:#6fdca4}
+.cp{min-height:30px;padding:3px 12px;border-radius:7px;border:1px solid #263b55;background:transparent;color:#cfdbe8;font:500 12px var(--mono);transition:all .2s}
+.cp:hover{background:#1a2d45}
+.cp.done{color:#6fdca4;border-color:#2d6a4b}
+figure.code pre{padding:16px 18px;font-size:13.5px;line-height:1.65}
+i{font-style:normal}
+.c{color:#7c90a6}.c.x{color:#ffb86b}.s{color:#a5e0a0}.n{color:#f6c177}.k{color:#86b4ff}.t{color:#5fd0d6}
+.bad{text-decoration:underline wavy #ff6b7a;text-decoration-skip-ink:none;text-underline-offset:4px}
+.empty{padding:48px 0;color:var(--mute);font-size:18px;text-align:center}
+
+/* pack studio */
+.studio{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(24px,4vw,56px);align-items:start}
+.presets{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:18px}
+.preset{text-align:left;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:14px 16px;transition:transform .2s var(--ease),border-color .2s,box-shadow .2s}
+.preset:hover{border-color:var(--blue);transform:translateY(-2px)}
+.preset b{display:block;font-size:15px}
+.preset span{font-size:13px;color:var(--mute)}
+.preset.on{border-color:var(--blue);box-shadow:0 0 0 3px color-mix(in srgb,var(--blue) 25%,transparent)}
+.meta{font-size:14px;color:var(--mute);min-height:1.5em}
+.tabs{display:flex;gap:4px;margin-left:12px;overflow-x:auto;scrollbar-width:none}
+.tabs button{flex:none;min-height:30px;padding:3px 12px;border-radius:7px;border:0;background:transparent;color:#8fa5bc;font:500 12.5px var(--mono)}
+.tabs button[aria-selected=true]{background:#1c2f47;color:#fff}
+.studio .win pre{padding:16px 18px;font-size:13px;line-height:1.6;height:440px;overflow:auto;white-space:pre-wrap;color:var(--edink)}
+.studio .win .bar{height:50px}
+.studio .win .bar .cp{margin-left:auto;flex:none}
+
+/* changes */
+.changes{background:var(--soft);border-block:1px solid var(--line)}
+.changes table{background:var(--card);border-radius:14px;overflow:hidden;border:1px solid var(--line);border-collapse:separate;border-spacing:0}
+.changes td:first-child{color:var(--mute)}
+.changes tr:last-child td{border-bottom:0}
+
+/* contribute */
+.contrib{background:linear-gradient(160deg,#2a69b0,#3178c6);color:#fff;position:relative;overflow:hidden;isolation:isolate}
+.contrib .grid{mask-image:radial-gradient(70% 90% at 20% 50%,#000 20%,transparent 75%);-webkit-mask-image:radial-gradient(70% 90% at 20% 50%,#000 20%,transparent 75%)}
+.contrib .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:32px;align-items:center}
+.contrib p{color:#e3eefb;font-size:18px;max-width:52ch;margin:0}
+.steps{display:grid;gap:10px;margin:0;padding:0;list-style:none}
+.steps li{background:#ffffff14;box-shadow:inset 0 0 0 1px #ffffff2e;border-radius:12px;padding:14px 16px;display:flex;flex-wrap:wrap;gap:6px 12px;align-items:baseline}
+.steps code{background:#0a142066;color:#fff;border-radius:6px;padding:2px 8px;font-size:13px}
+footer{border-top:1px solid var(--line);font-size:14px;color:var(--mute)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between;padding-block:28px}
+footer a{color:var(--mute)}
+
+/* palette, tray, toast */
+dialog#pal{width:min(640px,calc(100% - 24px));max-height:min(560px,80vh);padding:0;border:1px solid var(--line);border-radius:16px;background:var(--card);color:var(--ink);box-shadow:0 40px 100px #02122a66;margin-top:12vh;overflow:hidden}
+dialog#pal::backdrop{background:#04101f80;backdrop-filter:blur(4px)}
+.pin{display:flex;align-items:center;gap:10px;padding:0 16px;border-bottom:1px solid var(--line)}
+.pin svg{width:18px;height:18px;color:var(--mute);flex:none}
+.pin input{flex:1;border:0;background:transparent;color:var(--ink);font:17px Geist,sans-serif;min-height:58px;outline:0}
+#pres{list-style:none;margin:0;padding:8px;max-height:420px;overflow-y:auto}
+#pres li a{display:grid;grid-template-columns:76px minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 12px;border-radius:10px;text-decoration:none;color:var(--ink)}
+#pres li a code{font:600 12.5px var(--mono);color:var(--blue)}
+#pres li a span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#pres li a[aria-selected=true]{background:var(--sky)}
+#pres .lvl{font-size:11px}
+.pfoot{display:flex;gap:14px;padding:10px 16px;border-top:1px solid var(--line);font-size:12px;color:var(--mute)}
+.tray{position:fixed;left:50%;bottom:18px;z-index:15;display:flex;gap:10px;align-items:center;background:#0b1625;color:#fff;border-radius:999px;padding:6px 6px 6px 18px;box-shadow:0 14px 40px #0008,0 0 0 1px #ffffff1a;transform:translate(-50%,150%);opacity:0;visibility:hidden;transition:transform .45s cubic-bezier(.2,.9,.3,1.25),opacity .3s,visibility .45s;max-width:calc(100% - 32px);font-size:14px}
+.tray.on{transform:translate(-50%,0);opacity:1;visibility:visible}
+.tray a{min-height:38px;padding:6px 14px;border-radius:999px;background:var(--blue);color:#fff;text-decoration:none;font-weight:600;display:flex;align-items:center;flex:none}
+.toast{position:fixed;left:50%;top:78px;z-index:30;transform:translate(-50%,-20px);opacity:0;pointer-events:none;background:#0b1625;color:#fff;font-size:14px;font-weight:500;padding:10px 18px;border-radius:999px;box-shadow:0 10px 30px #0006;transition:opacity .25s,transform .35s var(--ease)}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+
+@media(max-width:900px){.hero .wrap,.studio,.contrib .wrap{grid-template-columns:minmax(0,1fr)}.term{position:relative;right:auto;width:100%;margin:-28px 0 0 auto;max-width:420px}.proof{padding-bottom:0}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font-weight:600}.stack td:empty{display:none}.presets{grid-template-columns:minmax(0,1fr)}.ra{margin-left:0;width:100%}.studio .win pre{height:360px}}
 
 @media(prefers-reduced-motion:no-preference){
   html{scroll-behavior:smooth}
-  @keyframes rise{from{opacity:0;transform:translateY(18px)}}
+  @keyframes rise{from{opacity:0;transform:translateY(22px)}}
+  @keyframes fade{from{opacity:0}}
+  @keyframes pan{to{background-position:48px 48px,48px 48px}}
+  @keyframes float{50%{transform:translate(-30px,24px) scale(1.06)}}
   @keyframes type{from{clip-path:inset(0 100% 0 0)}}
-  @keyframes squig{from{text-decoration-color:transparent}to{text-decoration-color:#ff5d6e}}
-  @keyframes shake{20%,60%{transform:translateX(-3px)}40%,80%{transform:translateX(3px)}}
-  @keyframes stamp{0%{opacity:0;transform:scale(1.6) rotate(-6deg)}60%{opacity:1;transform:scale(.94)}100%{transform:none}}
-  @keyframes drift{50%{transform:translate(var(--dx),-14px) rotate(var(--r))}}
-  @keyframes pop{40%{transform:scale(1.08)}}
-  @keyframes flash{0%,100%{box-shadow:0 0 0 0 #f5b70000}30%{box-shadow:0 0 0 4px #f5b700}}
-  @keyframes grow{to{transform:scaleX(1)}}
-  .hero h1,.hero p,.stats,.cta{animation:rise .8s cubic-bezier(.2,.8,.2,1) both}
-  .hero p{animation-delay:.1s}.stats{animation-delay:.2s}.cta{animation-delay:.3s}
-  .editor{animation:rise 1s .15s cubic-bezier(.2,.8,.2,1) both}
-  .glyphs span{animation:drift var(--d) ease-in-out infinite}
-  .editor.play .ln{animation:type .55s steps(30,end) both;animation-delay:calc(.7s + var(--i) * .42s)}
-  .editor.play .bad{animation:squig .35s both,shake .4s;animation-delay:calc(1.35s + var(--i) * .42s)}
-  .editor.play .foot{animation:rise .45s 3.7s both}
-  .editor.play .foot b{display:inline-block;animation:stamp .5s both;animation-delay:3.8s}
-  .rule.flash{animation:flash 1.6s ease-out}
-  .sm.pop{animation:pop .3s}
+  @keyframes squig{from{text-decoration-color:transparent}}
+  @keyframes shake{25%,75%{transform:translateX(-3px)}50%{transform:translateX(3px)}}
+  @keyframes blink{50%{opacity:0}}
+  @keyframes pop{40%{transform:scale(1.1)}}
+  @keyframes palin{from{opacity:0;transform:translateY(-10px) scale(.97)}}
+  .grid{animation:pan 6s linear infinite}
+  .glow{animation:float 14s ease-in-out infinite}
+  .hero .pill,.hero h1,.hero .sub,.hero .cta,.hero .stats{animation:rise .9s var(--ease) both}
+  .hero h1{animation-delay:.08s}.hero .sub{animation-delay:.16s}.hero .cta{animation-delay:.24s}.hero .stats{animation-delay:.32s}
+  .editor{animation:rise 1s .2s var(--ease) both}
+  .term{animation:rise .8s 3s var(--ease) both}
+  .editor.play .ln{animation:type .5s steps(32,end) both;animation-delay:calc(.8s + var(--i) * .36s)}
+  .editor.play .bad{display:inline-block;animation:squig .3s both,shake .45s;animation-delay:calc(1.3s + var(--i) * .36s)}
+  .caret{animation:blink 1s steps(1) infinite}
+  .ib.pop{animation:pop .3s}
+  dialog#pal[open]{animation:palin .22s var(--ease)}
+  dialog#pal[open]::backdrop{animation:fade .22s}
   @supports (animation-timeline:view()){
-    .rule{animation:rise linear both;animation-timeline:view();animation-range:entry 0px entry 120px}
+    .tile,.rule,.sech,.preset,.steps li{animation:rise linear both;animation-timeline:view();animation-range:entry 0px entry 140px}
+    .tile:nth-child(3n+2){animation-range:entry 20px entry 170px}
+    .tile:nth-child(3n){animation-range:entry 40px entry 200px}
   }
-  @supports (animation-timeline:scroll()){
-    .progress{animation:grow linear both;animation-timeline:scroll(root)}
-  }
-  ::view-transition-old(root),::view-transition-new(root){animation-duration:.22s}
+  ::view-transition-old(root),::view-transition-new(root){animation-duration:.25s}
 }
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
-<header class="hero band">
-  <div class="glyphs" aria-hidden="true" id="glyphs"></div>
+<header class="top" id="top">
   <div class="wrap">
-    <div>
-      <h1>TypeScript coding guidelines</h1>
-      <p>One rulebook for people who want to know why, and for AI coding agents that need rules they can apply, check and cite. Written for TypeScript&nbsp;7. Every example is type-checked by the real compiler.</p>
-      <ul class="stats" id="stats"></ul>
-      <div class="cta">
-        <a class="btn" href="#agent-pack">Build an agent pack</a>
-        <a class="btn ghost" href="#rules">Browse the rules</a>
-      </div>
-    </div>
-    <div class="editor play" id="editor" aria-label="Example: a compiler-verified rule">
-      <div class="bar"><i></i><i></i><i></i><span>tool-1.ts</span><button type="button" id="replay">Replay</button></div>
-      <div id="heroCode"></div>
-      <div class="foot"><b>✓ proven</b>: the underlined line must fail to compile, or <code>npm run check</code> fails.</div>
-    </div>
+    <a class="brand" href="#">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#3178c6"/><path d="M16 24h14M23 24v22M48 27c-3-3-12-3-12 3s12 5 12 11-10 6-13 3" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round"/></svg>
+      TS Guidelines <small id="ed"></small>
+    </a>
+    <nav class="links" aria-label="Sections">
+      <a href="#map">Overview</a><a href="#rules">Rules</a><a href="#agent-pack">Agent pack</a><a href="#changes">What changed</a><a href="#contribute">Contribute</a>
+    </nav>
+    <span class="sp"></span>
+    <button class="kbtn" id="openPal" type="button" aria-label="Search rules"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>Search rules</span><kbd>Ctrl K</kbd></button>
+    <a class="gh" href="https://github.com/rsaz/TypescriptCodingGuidelines" aria-label="GitHub repository"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg></a>
   </div>
 </header>
 
-<nav class="tools band" aria-label="Filter rules">
+<section class="hero">
+  <div class="grid" aria-hidden="true"></div>
+  <div class="glow" aria-hidden="true"></div>
   <div class="wrap">
-    <div class="row">
-      <input id="q" type="search" placeholder="Search rules: any, enum, promise, FLOW-4…" aria-label="Search rules" autocomplete="off">
-      <button class="chip" id="lv-MUST" aria-pressed="false">MUST</button>
-      <button class="chip" id="lv-SHOULD" aria-pressed="false">SHOULD</button>
-      <button class="chip" id="lv-MAY" aria-pressed="false">MAY</button>
+    <div>
+      <a class="pill" href="#changes"><b>2026 edition</b> Rewritten for TypeScript 7</a>
+      <h1>TypeScript guidelines for people and AI agents</h1>
+      <p class="sub">Rules with stable IDs, a level, a reason and the tool that enforces them. Every example is proven by the real compiler, so your team and your agents follow the same rulebook.</p>
+      <div class="cta">
+        <a class="btn pri" href="#rules">Explore the rules</a>
+        <a class="btn sec" href="#agent-pack">Build an agent pack</a>
+      </div>
+      <ul class="stats" id="stats"></ul>
     </div>
-    <div class="row"><div class="secnav" id="secnav"></div><span id="count" aria-live="polite"></span><span class="hint">Press <kbd>/</kbd> to search</span></div>
+    <div class="proof">
+      <div class="win editor play" id="editor" aria-label="Example from rule TOOL-1, verified by the compiler">
+        <div class="bar"><i></i><i></i><i></i><span>tool-1.ts</span><button type="button" id="replay">Replay</button></div>
+        <div id="heroCode"></div>
+      </div>
+      <div class="win term" aria-label="Terminal: npm run check">
+        <div class="bar"><i></i><i></i><i></i><span>terminal</span></div>
+        <div class="out" id="term"></div>
+      </div>
+    </div>
   </div>
-  <div class="progress" aria-hidden="true"></div>
-</nav>
+</section>
 
-<main id="rules" class="band"><div class="wrap" id="list"></div></main>
-
-<section class="pack band" id="agent-pack">
+<section class="band" id="map">
   <div class="wrap">
+    <h2 class="big">Sixteen sections, one rulebook</h2>
+    <p class="lede">From compiler flags to a working agreement for AI agents. Each bar shows how many rules in the section are required (red), the default (blue) or optional (grey).</p>
+    <div class="tiles" id="tiles"></div>
+  </div>
+</section>
+
+<section class="explore band" id="rules">
+  <div class="wrap ex">
+    <aside class="side" aria-label="Filter and browse rules">
+      <div class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" type="search" placeholder="Filter: any, promise, FLOW-4" aria-label="Filter rules" autocomplete="off"></div>
+      <div class="seg" role="group" aria-label="Filter by level"><button id="lv-MUST" type="button" aria-pressed="false">MUST</button><button id="lv-SHOULD" type="button" aria-pressed="false">SHOULD</button><button id="lv-MAY" type="button" aria-pressed="false">MAY</button></div>
+      <div class="count"><span id="count" aria-live="polite"></span><button id="reset" type="button" hidden>Reset</button></div>
+      <nav class="chips" id="chips" aria-label="Sections"></nav>
+      <nav class="tree" id="tree" aria-label="All rules"></nav>
+    </aside>
+    <div class="rules" id="list"></div>
+  </div>
+</section>
+
+<section class="band" id="agent-pack">
+  <div class="wrap studio">
     <div>
-      <h2>Give your agent exactly the rules you enforce</h2>
-      <p>Pick rules with <b>Add to pack</b> on any card, or start from a preset. The pack is Markdown with stable rule IDs, ready for <code>AGENTS.md</code>, <code>CLAUDE.md</code>, a system prompt or a review bot. Agents then cite the IDs they apply, so you can check their reasoning.</p>
-      <div class="acts">
-        <button class="sm" id="pMust">All MUST rules</button>
-        <button class="sm" id="pAgent">Agent working agreement</button>
-        <button class="sm" id="pAll">Everything</button>
-        <button class="sm" id="pClear">Clear</button>
-      </div>
-      <p class="status" id="pInfo"></p>
-      <div class="acts">
-        <button class="sm" id="cAgents">Copy full AGENTS.md</button>
-        <button class="sm" id="cTs">Copy reference tsconfig</button>
-      </div>
+      <h2 class="big">Give your agent exactly the rules you enforce</h2>
+      <p class="lede">Choose a preset or add rules from any card. You get Markdown with stable IDs, ready for <code>AGENTS.md</code>, <code>CLAUDE.md</code>, a system prompt or a review bot. Agents cite the IDs they apply, so you can check their reasoning.</p>
+      <div class="presets" id="presets"></div>
+      <p class="meta" id="pInfo"></p>
     </div>
-    <div>
-      <textarea id="packOut" readonly aria-label="Agent pack Markdown"></textarea>
-      <div class="acts"><button class="btn" id="cPack" style="background:var(--blue);color:#fff">Copy pack</button></div>
-      <p class="status" id="copyStatus" aria-live="polite"></p>
+    <div class="win">
+      <div class="bar"><i></i><i></i><i></i>
+        <div class="tabs" role="tablist" aria-label="Output"><button role="tab" type="button" aria-selected="true" data-tab="pack">pack.md</button><button role="tab" type="button" aria-selected="false" data-tab="agents">AGENTS.md</button><button role="tab" type="button" aria-selected="false" data-tab="tsconfig">tsconfig.json</button></div>
+        <button class="cp" id="copyTab" type="button">Copy</button>
+      </div>
+      <pre id="pv" tabindex="0" role="tabpanel"></pre>
     </div>
   </div>
 </section>
 
 <section class="changes band" id="changes">
   <div class="wrap">
-    <h2>What changed since the 2021 edition</h2>
+    <h2 class="big">What changed since the 2021 edition</h2>
+    <p class="lede">The first edition had mistakes a compiler would have caught. This one is checked by one.</p>
     <div id="changesBody"></div>
   </div>
 </section>
 
-<footer class="band">
-  <div class="wrap">Generated from <code>TypeScriptCodingGuidelines.md</code> · MIT licensed · Edition <span id="ed"></span>. The Markdown is the source of truth; this page is rebuilt with <code>npm run build:site</code>.</div>
+<section class="contrib band" id="contribute">
+  <div class="grid" aria-hidden="true"></div>
+  <div class="wrap">
+    <div>
+      <h2 class="big">Help shape the rules</h2>
+      <p>Propose a rule, challenge one with a counter-example, or fix an example. Every change is type-checked in CI, and rule IDs never change once published.</p>
+      <div class="cta" style="margin:26px 0 0">
+        <a class="btn pri" href="https://github.com/rsaz/TypescriptCodingGuidelines/issues/new/choose">Propose a change</a>
+        <a class="btn sec" href="https://github.com/rsaz/TypescriptCodingGuidelines/blob/main/CONTRIBUTING.md">Contributing guide</a>
+      </div>
+    </div>
+    <ol class="steps">
+      <li><code>git clone</code><span>Fork and clone the repository</span></li>
+      <li><code>npm run check</code><span>Type-check every example with TypeScript 7</span></li>
+      <li><code>npm run build:site</code><span>Regenerate this page from the Markdown</span></li>
+    </ol>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>Edition <span id="ed2"></span> · MIT licensed · Generated from <code>TypeScriptCodingGuidelines.md</code></span>
+    <span><a href="https://github.com/rsaz/TypescriptCodingGuidelines">GitHub</a> · <a href="https://github.com/rsaz/TypescriptCodingGuidelines/blob/main/AGENTS.md">AGENTS.md</a> · <a href="https://github.com/rsaz/TypescriptCodingGuidelines/blob/main/CODE_OF_CONDUCT.md">Code of conduct</a></span>
+  </div>
 </footer>
 
-<div class="tray" id="tray" role="status"><span id="trayText"></span><a class="btn" href="#agent-pack">Open pack</a></div>
+<dialog id="pal" aria-label="Search rules">
+  <div class="pin"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="pq" type="text" placeholder="Jump to a rule: unknown, enum, ASYNC-1…" aria-label="Search rules" autocomplete="off"><kbd>Esc</kbd></div>
+  <ul id="pres" role="listbox"></ul>
+  <div class="pfoot"><span><kbd>↑</kbd> <kbd>↓</kbd> to move</span><span><kbd>Enter</kbd> to open</span></div>
+</dialog>
+<div class="tray" id="tray" role="status"><span id="trayText"></span><a href="#agent-pack">Open pack</a></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
 {
 const D = /*__DATA__*/null;
 const $ = (s) => document.querySelector(s);
-const store = { get(k, d) { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} } };
-const esc = (s) => s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
-const slug = (id) => id.toLowerCase();
-const plain = Object.fromEntries(D.rules.map((r) => { const t = document.createElement("div"); t.innerHTML = r.html; return [r.id, `${r.id} ${r.title} ${r.level} ${t.textContent}`.toLowerCase()]; }));
-
-const state = { q: "", levels: new Set(), pack: new Set(store.get("tscg-pack", []).filter((id) => plain[id])) };
-
+const $$ = (s) => [...document.querySelectorAll(s)];
 const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
-const count = (lv) => D.rules.filter((r) => r.level === lv).length;
-$("#stats").innerHTML = [[D.rules.length, "rules"], [count("MUST"), "MUST"], [D.exampleCount, "compiler-checked examples"], [D.sections.length, "sections"]]
-  .map(([n, l]) => `<li><b data-n="${n}">${n}</b><span>${l}</span></li>`).join("");
-if (!calm) {
-  for (const b of document.querySelectorAll(".stats b")) {
-    const n = Number(b.dataset.n);
-    const t0 = performance.now() + 250;
-    const step = (t) => {
-      const p = Math.min(1, Math.max(0, (t - t0) / 1300));
-      b.textContent = String(Math.round(n * (1 - (1 - p) ** 3)));
-      if (p < 1) requestAnimationFrame(step);
-    };
-    requestAnimationFrame(step);
-  }
-}
-$("#ed").textContent = D.edition;
+const store = { get(k, d) { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} } };
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+const slug = (id) => id.toLowerCase();
+const LEVELS = ["MUST", "SHOULD", "MAY"];
+const plain = Object.fromEntries(D.rules.map((r) => { const t = document.createElement("div"); t.innerHTML = r.html; return [r.id, `${r.id} ${r.title} ${r.level} ${t.textContent}`.toLowerCase()]; }));
+const state = { q: "", levels: new Set(), pack: new Set(store.get("tscg-pack", []).filter((id) => plain[id])), tab: "pack" };
+const bySection = (key) => D.rules.filter((r) => r.section === key);
 
+let toastTimer;
+function toast(msg) {
+  const t = $("#toast");
+  t.textContent = msg;
+  t.classList.add("on");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove("on"), 1800);
+}
+async function copy(text, label) {
+  try { await navigator.clipboard.writeText(text); toast(`✓ Copied ${label}`); }
+  catch { toast("Copying was blocked: select the text and copy it"); }
+}
+
+/* ---------- static parts ---------- */
+$("#ed").textContent = D.edition;
+$("#ed2").textContent = D.edition;
+const count = (lv) => D.rules.filter((r) => r.level === lv).length;
+$("#stats").innerHTML = [[D.rules.length, "rules"], [count("MUST"), "required"], [D.exampleCount, "checked examples"], [D.sections.length, "sections"]]
+  .map(([n, l]) => `<li><b data-n="${n}">${n}</b><span>${l}</span></li>`).join("");
+
+$("#tiles").innerHTML = D.sections.map((s) => {
+  const rs = bySection(s.key);
+  const n = Object.fromEntries(LEVELS.map((lv) => [lv, rs.filter((r) => r.level === lv).length]));
+  const used = LEVELS.filter((lv) => n[lv]);
+  return `<a class="tile" href="#sec-${slug(s.key)}"><code>${s.key}</code><h3>${esc(s.title)}</h3>
+    <div class="lvbar">${used.map((lv) => `<i class="${lv}" style="width:${(n[lv] / rs.length) * 100}%"></i>`).join("")}</div>
+    <small>${rs.length} rules · ${used.map((lv) => `${n[lv]} ${lv.toLowerCase()}`).join(" · ")}</small></a>`;
+}).join("");
+$("#chips").innerHTML = D.sections.map((s) => `<a href="#sec-${slug(s.key)}">${s.key}</a>`).join("");
+$("#changesBody").innerHTML = D.changes;
+
+/* ---------- hero animation ---------- */
 const hero = D.rules.find((r) => r.id === "TOOL-1");
 $("#heroCode").innerHTML = hero.html.match(/<figure[\s\S]*?<\/figure>/)[0];
 const heroCode = $("#heroCode code");
 heroCode.innerHTML = heroCode.innerHTML.split("\n").map((l, i) => `<span class="ln" style="--i:${i}">${l}</span>`).join("");
+
+const files = D.exampleCount + 1;
+const TERM = [
+  [0, `<span class="p">$</span> npm run check`],
+  [450, `<span class="m">type-checking ${files} files with tsc 7…</span>`],
+  [650, `<span class="meter"><i></i></span><span class="mc">0</span>/${files}`],
+  [1850, `<span class="g">✓ ${files} example files type-check cleanly</span>`],
+  [2350, `<span class="p">$</span> npm run build:site`],
+  [2850, `<span class="g">✓ ${D.rules.length} rules in ${D.sections.length} sections</span>`],
+  [3250, `<span class="p">$</span> <span class="caret"></span>`],
+];
+let timers = [];
+function countUp(el, n, ms, delay = 0) {
+  const t0 = performance.now() + delay;
+  const step = (t) => {
+    const p = Math.min(1, Math.max(0, (t - t0) / ms));
+    el.textContent = String(Math.round(n * (1 - (1 - p) ** 3)));
+    if (p < 1) requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
+}
+function playTerm() {
+  timers.forEach(clearTimeout);
+  timers = [];
+  const out = $("#term");
+  out.innerHTML = "";
+  for (const [at, html] of TERM) {
+    const run = () => {
+      out.querySelector(".caret")?.parentElement?.remove();
+      const d = document.createElement("div");
+      d.innerHTML = html;
+      out.append(d);
+      const bar = d.querySelector(".meter i");
+      if (!bar) return;
+      if (calm) { bar.style.width = "100%"; d.querySelector(".mc").textContent = String(files); return; }
+      bar.animate([{ width: "0%" }, { width: "100%" }], { duration: 1100, easing: "cubic-bezier(.4,0,.2,1)", fill: "forwards" });
+      countUp(d.querySelector(".mc"), files, 1100);
+    };
+    if (calm) run(); else timers.push(setTimeout(run, 3200 + at));
+  }
+}
+playTerm();
+if (!calm) for (const b of $$(".stats b")) countUp(b, Number(b.dataset.n), 1400, 400);
 $("#replay").addEventListener("click", () => {
   const ed = $("#editor");
   ed.classList.remove("play");
   void ed.offsetWidth;
   ed.classList.add("play");
+  playTerm();
 });
 
-const GLYPHS = ["{ }", "=>", "<T>", "??", "satisfies", "as const", "unknown", "never", "readonly", "?.", "#/", "using"];
-$("#glyphs").innerHTML = GLYPHS.map((g, i) => {
-  const SPOTS = [[2, 3], [30, 2], [58, 3], [86, 4], [46.5, 30], [47, 62], [4, 90], [26, 92], [50, 91], [70, 92], [92, 88], [78, 2]];
-  const [x, y] = SPOTS[i % SPOTS.length];
-  return `<span style="--x:${x}%;--y:${y}%;--d:${9 + (i % 5) * 2}s;--dx:${i % 2 ? 10 : -10}px;--r:${i % 3 - 1}deg">${esc(g)}</span>`;
-}).join("");
-
-$("#changesBody").innerHTML = D.changes;
-$("#secnav").innerHTML = D.sections.map((s) => `<a href="#sec-${slug(s.key)}" data-sec="${s.key}">${s.key}<small>${D.rules.filter((r) => r.section === s.key).length}</small></a>`).join("");
-
+/* ---------- explorer ---------- */
+const matches = (r) => {
+  const words = state.q.trim().toLowerCase().split(/\s+/).filter(Boolean);
+  return (state.levels.size === 0 || state.levels.has(r.level)) && words.every((w) => plain[r.id].includes(w));
+};
 function card(r) {
   const on = state.pack.has(r.id);
   return `<article class="rule" id="${slug(r.id)}" data-id="${r.id}">
-    <header><a class="rid" href="#${slug(r.id)}">${r.id}</a><span class="lvl ${r.level}">${r.level}</span>${r.note ? `<span class="enf">${esc(r.note)}</span>` : ""}
-    <h3>${r.titleHtml}</h3></header>
-    ${r.enforcedHtml ? `<p class="enf">Enforced by: ${r.enforcedHtml}</p>` : ""}
+    <div class="rh"><a class="rid" href="#${slug(r.id)}">${r.id}</a><span class="lvl ${r.level}">${r.level}</span>${r.note ? `<span class="note">${esc(r.note)}</span>` : ""}${r.checked ? `<span class="ex-n">✓ ${r.checked} checked</span>` : ""}
+      <span class="ra"><button class="ib" type="button" data-pack="${r.id}" aria-pressed="${on}">${on ? "✓ In pack" : "+ Pack"}</button><button class="ib" type="button" data-link="${r.id}">Copy link</button></span></div>
+    <h3>${r.titleHtml}</h3>
+    ${r.enforcedHtml ? `<p class="enf">Enforced by ${r.enforcedHtml}</p>` : ""}
     <div class="body">${r.html}</div>
-    <div class="acts"><button class="sm" data-pack="${r.id}" aria-pressed="${on}">${on ? "In pack ✓" : "Add to pack"}</button><button class="sm" data-link="${r.id}">Copy link</button></div>
   </article>`;
 }
-
 function render() {
-  const q = state.q.trim().toLowerCase();
-  const words = q.split(/\s+/).filter(Boolean);
-  const match = (r) => (state.levels.size === 0 || state.levels.has(r.level)) && words.every((w) => plain[r.id].includes(w));
   let shown = 0;
-  const html = D.sections.map((s) => {
-    const rs = D.rules.filter((r) => r.section === s.key && match(r));
+  const parts = [];
+  const tree = [];
+  for (const s of D.sections) {
+    const rs = bySection(s.key).filter(matches);
     shown += rs.length;
-    if (rs.length === 0) return "";
-    return `<section class="sec" id="sec-${slug(s.key)}"><h2><small>${s.key}</small>${esc(s.title)}</h2>${s.intro ? `<div class="intro">${s.intro}</div>` : ""}</section>${rs.map(card).join("")}`;
-  }).join("");
-  $("#list").innerHTML = html || `<p class="empty">No rule matches “${esc(state.q)}”. Try a rule ID such as TYPE-2, or a word like promise.</p>`;
-  $("#count").textContent = `${shown} of ${D.rules.length} rules`;
+    if (!rs.length) continue;
+    parts.push(`<div class="sech" id="sec-${slug(s.key)}"><h2><code>${s.key}</code>${esc(s.title)}</h2>${s.intro || ""}</div>`, ...rs.map(card));
+    tree.push(`<div class="tg"><a class="tsec" href="#sec-${slug(s.key)}"><code>${s.key}</code>${esc(s.title)}</a><ol>${rs.map((r) => `<li><a href="#${slug(r.id)}" data-r="${r.id}"><code>${r.id}</code><span>${esc(r.title)}</span></a></li>`).join("")}</ol></div>`);
+  }
+  $("#list").innerHTML = parts.join("") || `<p class="empty">No rule matches “${esc(state.q)}”.<br>Try a rule ID such as TYPE-2, or a word like promise.</p>`;
+  $("#tree").innerHTML = tree.join("");
+  $("#count").textContent = shown === D.rules.length ? `All ${shown} rules` : `${shown} of ${D.rules.length} rules`;
+  $("#reset").hidden = shown === D.rules.length;
   spy();
 }
-
 function update() {
   if (!calm && document.startViewTransition) document.startViewTransition(render);
   else render();
@@ -332,120 +537,171 @@ function update() {
 let spyObs;
 function spy() {
   spyObs?.disconnect();
-  const links = Object.fromEntries([...document.querySelectorAll(".secnav a")].map((a) => [a.dataset.sec, a]));
+  const links = Object.fromEntries($$("#tree li a").map((a) => [a.dataset.r, a]));
   spyObs = new IntersectionObserver((entries) => {
     for (const e of entries) {
       if (!e.isIntersecting) continue;
-      const key = e.target.dataset.sec;
-      for (const a of Object.values(links)) a.classList.toggle("on", a.dataset.sec === key);
-      const a = links[key], nav = $("#secnav");
-      if (a) nav.scrollTo({ left: a.offsetLeft - nav.clientWidth / 2 + a.clientWidth / 2, behavior: calm ? "auto" : "smooth" });
+      const a = links[e.target.dataset.id];
+      if (!a || a.classList.contains("on")) continue;
+      $$("#tree a.on").forEach((x) => x.classList.remove("on"));
+      a.classList.add("on");
+      const tree = $("#tree");
+      const top = a.offsetTop - tree.offsetTop;
+      if (top < tree.scrollTop + 40 || top > tree.scrollTop + tree.clientHeight - 60) tree.scrollTo({ top: top - tree.clientHeight / 3, behavior: calm ? "auto" : "smooth" });
     }
-  }, { rootMargin: "-30% 0px -60% 0px" });
-  for (const el of document.querySelectorAll("#list .sec, #list .rule")) {
-    el.dataset.sec ??= el.dataset.id ? el.dataset.id.split("-")[0] : el.id.replace("sec-", "").toUpperCase();
-    spyObs.observe(el);
-  }
-}
-
-function packText() {
-  const chosen = D.rules.filter((r) => state.pack.has(r.id));
-  if (chosen.length === 0) return "";
-  const bySec = D.sections.map((s) => [s, chosen.filter((r) => r.section === s.key)]).filter(([, rs]) => rs.length);
-  return [
-    `# TypeScript rules`,
-    ``,
-    `From the TypeScript Coding Guidelines, edition ${D.edition}. Cite rule IDs when you apply them.`,
-    `MUST = required unless justified in a comment. SHOULD = default; state the reason when you deviate.`,
-    ...bySec.flatMap(([s, rs]) => [``, `## ${s.key}: ${s.title}`, ...rs.map((r) => `- **${r.id}** [${r.level}] ${r.title}.${r.summary ? ` ${r.summary}` : ""}`)]),
-    ``,
-  ].join("\n");
-}
-
-function syncPack() {
-  store.set("tscg-pack", [...state.pack]);
-  $("#packOut").value = packText() || "Your pack is empty. Add rules from the cards above, or start from a preset.";
-  const n = state.pack.size;
-  $("#pInfo").textContent = n ? `${n} rule${n === 1 ? "" : "s"} selected · about ${Math.round(packText().length / 4).toLocaleString()} tokens` : "No rules selected yet.";
-  $("#trayText").textContent = `${n} rule${n === 1 ? "" : "s"} in your agent pack`;
-  $("#tray").classList.toggle("on", n > 0);
-}
-
-async function copy(text, label) {
-  try {
-    await navigator.clipboard.writeText(text);
-    $("#copyStatus").textContent = `Copied ${label}.`;
-  } catch {
-    $("#packOut").value = text;
-    $("#packOut").select();
-    $("#copyStatus").textContent = `Copying was blocked. The text is selected: press Ctrl+C or ⌘C.`;
-  }
+  }, { rootMargin: "-20% 0px -70% 0px" });
+  $$("#list .rule").forEach((el) => spyObs.observe(el));
 }
 
 let qTimer;
 $("#q").addEventListener("input", (e) => { state.q = e.target.value; clearTimeout(qTimer); qTimer = setTimeout(update, 140); });
-document.addEventListener("keydown", (e) => {
-  if (e.key === "/" && !/INPUT|TEXTAREA/.test(document.activeElement?.tagName ?? "")) { e.preventDefault(); $("#q").focus(); }
-  if (e.key === "Escape" && document.activeElement === $("#q") && state.q) { $("#q").value = ""; state.q = ""; update(); }
-});
-document.addEventListener("click", (e) => {
-  const b = e.target.closest(".cp");
-  if (!b) return;
-  const code = b.closest("figure").querySelector("pre").textContent;
-  navigator.clipboard.writeText(code).then(() => {
-    b.textContent = "Copied ✓"; b.classList.add("done");
-    setTimeout(() => { b.textContent = "Copy"; b.classList.remove("done"); }, 1600);
-  }, () => { b.textContent = "Select and copy"; });
-});
-for (const lv of ["MUST", "SHOULD", "MAY"]) {
+for (const lv of LEVELS) {
   $(`#lv-${lv}`).addEventListener("click", (e) => {
     state.levels.has(lv) ? state.levels.delete(lv) : state.levels.add(lv);
     e.currentTarget.setAttribute("aria-pressed", String(state.levels.has(lv)));
     update();
   });
 }
+function resetFilters() {
+  state.q = ""; state.levels.clear(); $("#q").value = "";
+  LEVELS.forEach((lv) => $(`#lv-${lv}`).setAttribute("aria-pressed", "false"));
+}
+$("#reset").addEventListener("click", () => { resetFilters(); update(); });
+
 $("#list").addEventListener("click", (e) => {
   const p = e.target.closest("[data-pack]");
   if (p) {
     const id = p.dataset.pack;
     state.pack.has(id) ? state.pack.delete(id) : state.pack.add(id);
     p.setAttribute("aria-pressed", String(state.pack.has(id)));
-    p.textContent = state.pack.has(id) ? "In pack ✓" : "Add to pack";
+    p.textContent = state.pack.has(id) ? "✓ In pack" : "+ Pack";
     p.classList.remove("pop"); void p.offsetWidth; p.classList.add("pop");
     syncPack();
   }
   const l = e.target.closest("[data-link]");
-  if (l) {
-    const url = `${location.href.split("#")[0]}#${slug(l.dataset.link)}`;
-    navigator.clipboard.writeText(url).then(() => { l.textContent = "Link copied"; }, () => { l.textContent = `#${slug(l.dataset.link)}`; });
-  }
+  if (l) copy(`${location.href.split("#")[0]}#${slug(l.dataset.link)}`, `link to ${l.dataset.link}`);
 });
-const preset = (f) => { state.pack = new Set(D.rules.filter(f).map((r) => r.id)); render(); syncPack(); };
-$("#pMust").addEventListener("click", () => preset((r) => r.level === "MUST"));
-$("#pAgent").addEventListener("click", () => preset((r) => r.section === "AGENT"));
-$("#pAll").addEventListener("click", () => preset(() => true));
-$("#pClear").addEventListener("click", () => preset(() => false));
-$("#cPack").addEventListener("click", () => { const t = packText(); if (t) copy(t, "the pack"); else $("#copyStatus").textContent = "Add some rules first."; });
-$("#cAgents").addEventListener("click", () => copy(D.agentsMd, "AGENTS.md"));
-$("#cTs").addEventListener("click", () => copy(D.tsconfig, "tsconfig.base.json"));
+document.addEventListener("click", (e) => {
+  const b = e.target.closest("figure .cp");
+  if (!b) return;
+  navigator.clipboard.writeText(b.closest("figure").querySelector("pre").textContent).then(() => {
+    b.textContent = "Copied ✓"; b.classList.add("done");
+    setTimeout(() => { b.textContent = "Copy"; b.classList.remove("done"); }, 1600);
+  }, () => toast("Copying was blocked: select the code and copy it"));
+});
 
-function go() {
+/* ---------- agent pack studio ---------- */
+const PRESETS = [
+  { id: "must", name: "Required rules", hint: "Every MUST rule", f: (r) => r.level === "MUST" },
+  { id: "agent", name: "Agent agreement", hint: "How agents must work", f: (r) => r.section === "AGENT" },
+  { id: "safety", name: "Type safety", hint: "TYPE, MODEL and ASSERT", f: (r) => ["TYPE", "ASSERT", "MODEL"].includes(r.section) },
+  { id: "all", name: "Everything", hint: `All ${D.rules.length} rules`, f: () => true },
+];
+$("#presets").innerHTML = PRESETS.map((p) => `<button class="preset" type="button" data-preset="${p.id}"><b>${p.name}</b><span>${p.hint}</span></button>`).join("");
+$("#presets").addEventListener("click", (e) => {
+  const b = e.target.closest("[data-preset]");
+  if (!b) return;
+  const p = PRESETS.find((x) => x.id === b.dataset.preset);
+  state.pack = new Set(D.rules.filter(p.f).map((r) => r.id));
+  state.tab = "pack";
+  render();
+  syncPack();
+});
+function packText() {
+  const chosen = D.rules.filter((r) => state.pack.has(r.id));
+  if (!chosen.length) return "";
+  const groups = D.sections.map((s) => [s, chosen.filter((r) => r.section === s.key)]).filter(([, rs]) => rs.length);
+  return [
+    "# TypeScript rules", "",
+    `From the TypeScript Coding Guidelines, edition ${D.edition}. Cite rule IDs when you apply them.`,
+    "MUST = required unless justified in a comment. SHOULD = default; state the reason when you deviate.",
+    ...groups.flatMap(([s, rs]) => ["", `## ${s.key}: ${s.title}`, ...rs.map((r) => `- **${r.id}** [${r.level}] ${r.title}.${r.summary ? ` ${r.summary}` : ""}`)]),
+    "",
+  ].join("\n");
+}
+const tabText = () => ({ pack: packText(), agents: D.agentsMd, tsconfig: D.tsconfig })[state.tab];
+let packVisible = false;
+function trayVis() { $("#tray").classList.toggle("on", state.pack.size > 0 && !packVisible); }
+function syncPack() {
+  store.set("tscg-pack", [...state.pack]);
+  const n = state.pack.size;
+  const text = packText();
+  for (const b of $$("[data-preset]")) {
+    const ids = D.rules.filter(PRESETS.find((x) => x.id === b.dataset.preset).f).map((r) => r.id);
+    b.classList.toggle("on", n > 0 && ids.length === n && ids.every((id) => state.pack.has(id)));
+  }
+  $("#pInfo").textContent = n ? `${n} rule${n === 1 ? "" : "s"} selected · about ${Math.round(text.length / 4).toLocaleString()} tokens` : "No rules selected yet: pick a preset, or press + Pack on any rule.";
+  $$("[data-tab]").forEach((t) => t.setAttribute("aria-selected", String(t.dataset.tab === state.tab)));
+  $("#pv").textContent = tabText() || "Your pack is empty.\n\nPick a preset on the left, or press + Pack on any rule above.";
+  $("#trayText").textContent = `${n} rule${n === 1 ? "" : "s"} in your agent pack`;
+  trayVis();
+}
+$$("[data-tab]").forEach((t) => t.addEventListener("click", () => { state.tab = t.dataset.tab; syncPack(); }));
+$("#copyTab").addEventListener("click", () => {
+  const t = tabText();
+  if (t) copy(t, { pack: "the agent pack", agents: "AGENTS.md", tsconfig: "tsconfig.json" }[state.tab]);
+  else toast("Add some rules first");
+});
+const packObs = new IntersectionObserver(([e]) => { packVisible = e.isIntersecting; trayVis(); });
+packObs.observe($("#agent-pack"));
+
+/* ---------- command palette ---------- */
+const pal = $("#pal");
+let sel = 0, results = [];
+function palRender() {
+  const q = $("#pq").value.trim().toLowerCase();
+  const words = q.split(/\s+/).filter(Boolean);
+  const score = (r) => (r.id.toLowerCase() === q ? 0 : r.id.toLowerCase().startsWith(q) ? 1 : r.title.toLowerCase().includes(q) ? 2 : 3);
+  results = D.rules.filter((r) => words.every((w) => plain[r.id].includes(w))).sort((a, b) => score(a) - score(b)).slice(0, 9);
+  sel = Math.min(sel, Math.max(0, results.length - 1));
+  $("#pres").innerHTML = results.map((r, i) => `<li><a href="#${slug(r.id)}" role="option" aria-selected="${i === sel}" data-i="${i}"><code>${r.id}</code><span>${esc(r.title)}</span><span class="lvl ${r.level}">${r.level}</span></a></li>`).join("")
+    || `<li class="empty">No rule matches.</li>`;
+}
+function openPal() {
+  $("#pq").value = ""; sel = 0; palRender();
+  if (!pal.open) pal.showModal();
+  $("#pq").focus();
+}
+function go(r) { pal.close(); location.hash = slug(r.id); }
+$("#openPal").addEventListener("click", openPal);
+$("#pq").addEventListener("input", () => { sel = 0; palRender(); });
+$("#pq").addEventListener("keydown", (e) => {
+  if ((e.key === "ArrowDown" || e.key === "ArrowUp") && results.length) {
+    e.preventDefault();
+    sel = (sel + (e.key === "ArrowDown" ? 1 : -1) + results.length) % results.length;
+    palRender();
+    $("#pres [aria-selected=true]")?.scrollIntoView({ block: "nearest" });
+  }
+  if (e.key === "Enter" && results[sel]) { e.preventDefault(); go(results[sel]); }
+});
+$("#pres").addEventListener("click", (e) => { const a = e.target.closest("a[data-i]"); if (a) { e.preventDefault(); go(results[Number(a.dataset.i)]); } });
+pal.addEventListener("click", (e) => { if (e.target === pal) pal.close(); });
+document.addEventListener("keydown", (e) => {
+  const typing = /INPUT|TEXTAREA/.test(document.activeElement?.tagName ?? "");
+  if ((e.key === "k" && (e.metaKey || e.ctrlKey)) || (e.key === "/" && !typing)) { e.preventDefault(); openPal(); }
+});
+if (/Mac|iPhone|iPad/.test(navigator.platform)) $(".kbtn kbd").textContent = "⌘K";
+
+/* ---------- top bar + deep links ---------- */
+const topBar = $("#top");
+addEventListener("scroll", () => topBar.classList.toggle("scrolled", scrollY > 8), { passive: true });
+function follow() {
   const id = location.hash.slice(1);
   if (!/^[a-z]+-\d+$/.test(id)) return;
-  if (!document.getElementById(id)) { state.q = ""; state.levels.clear(); $("#q").value = ""; document.querySelectorAll(".chip").forEach((c) => c.setAttribute("aria-pressed", "false")); render(); }
+  if (!document.getElementById(id)) { resetFilters(); render(); }
   const el = document.getElementById(id);
   if (!el) return;
   const jump = () => el.scrollIntoView({ block: "start", behavior: "instant" });
   jump();
   document.fonts?.ready.then(jump);
   el.classList.add("flash");
-  setTimeout(() => el.classList.remove("flash"), 1600);
+  setTimeout(() => el.classList.remove("flash"), 1800);
 }
-window.addEventListener("hashchange", go);
+addEventListener("hashchange", follow);
 
 render();
 syncPack();
-go();
+follow();
 }
 </script>
 </body>
