@@ -1,2 +1,4 @@
 # VS Code
 .vs/
+node_modules/
+.examples/

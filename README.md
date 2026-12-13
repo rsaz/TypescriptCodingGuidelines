@@ -1,35 +1,55 @@
-# Typescript Coding Guidelines
+# TypeScript Coding Guidelines
 
-The Typescript Coding Guidelines are a set of tried-and-true guidelines, rules, and best practices about coding in Typescript
+[![TypeScript Coding Guidelines](typescript-guidelines-logo.png)](TypeScriptCodingGuidelines.md)
 
-[![Typescript Core Guidelines](typescript-guidelines-logo.png)](http://)
+**One rulebook for two kinds of readers:** people who want to know *why*, and AI coding agents that need rules they can apply, check and cite.
+Edition **2026.12** · written for **TypeScript 7** (native compiler), with **6.0** as the bridge release.
 
 > "Simple to maintain, to build, to scale, to read should be the goal when developing any application."
-> -- <cite>I wish</cite>
 
-The [TypeScipt Coding Guidelines](TypeScriptCodingGuidelines.md) are a collaborative effort led by Richard Zampieri with the intent to establish good practices when developing using TypeScript. They are the result of many
-person-years of discussion and iterations across many different industries and different projects. The rules established in this document has the only purpose to serve as a general guide for you or your development team. You can copy and modified to better suit your own need.
+## What's inside
 
-## Getting started
+| File | For | What it is |
+| --- | --- | --- |
+| [TypeScriptCodingGuidelines.md](TypeScriptCodingGuidelines.md) | people | The full guidelines: 94 rules in 16 sections, each with an ID, a level (MUST/SHOULD/MAY), its rationale, the tool that enforces it, and examples |
+| [AGENTS.md](AGENTS.md) | agents | The condensed, imperative form. Drop it into any repository, or reference it from your own `AGENTS.md` / `CLAUDE.md` |
+| [docs/index.html](docs/index.html) | both | An interactive rule browser: search, filter by level, deep-link to rules (`#flow-4`), and build an **agent pack**, a Markdown subset of rules to paste into an agent's instructions |
+| [config/tsconfig.base.json](config/tsconfig.base.json) | projects | The reference compiler configuration (Appendix A) |
+| [config/eslint.config.mjs](config/eslint.config.mjs) | projects | The reference typescript-eslint flat config (Appendix B) |
 
-The guidelines themselves are found at [TypeScript Coding Guidelines](TypeScriptCodingGuidelines.md). The Guidelines are a constantly evolving document without a strict "release" cadence.
+## What makes it different
 
-## Background and scope
+- **Every example is compiler-checked.** `npm run check` extracts every `ts` block and type-checks it with TypeScript 7. "Don't" lines carry `// @ts-expect-error`, so the compiler *proves* they are wrong, and the check fails if one ever starts compiling. Even the assignability table is generated as code and verified.
+- **Stable rule IDs.** `TYPE-2`, `FLOW-4`, `AGENT-2`. Cite them in reviews, commits and agent output, so reasoning is short and checkable.
+- **A working agreement for AI agents.** The [AGENT section](TypeScriptCodingGuidelines.md#agent-working-agreement-for-ai-agents) defines "done" (type check, lint and tests run and reported), forbids escape hatches like `any`, `!`, `@ts-ignore` and weakened configs, and sets scope discipline.
+- **Current.** It covers erasable syntax and Node's native type stripping, `verbatimModuleSyntax`, `#/` subpath imports, `satisfies`, `const` type parameters, `NoInfer`, `using`, `Temporal`, ES2025 Set and iterator helpers, and the TypeScript 6.0 → 7.0 migration.
 
-The aim of the guidelines is to help people to use TypeScript effectively. A code easily readable, maintainable, and scalable. Also to establish a common ground for the community to follow when developing using TypeScript.
+## Use it
 
-We hope that this document can also help you to get started with TypeScript, or if you come with a javascript background, to help you in the transition to TypeScript.
+**In your project**
 
-The guidelines are focused on all the resources provided by the TypeScript language as well as design patterns that can be use effectively in TypeScript.
+```sh
+curl -o AGENTS.md https://raw.githubusercontent.com/rsaz/TypescriptCodingGuidelines/main/AGENTS.md
+```
 
-You may find some of the rules contrary to your expectations or even contrary to your experience. If we haven't suggested that you change your
-coding style in any way, we have failed! Please try to verify or disprove rules! In particular, we'd really like to have some of our rules
-backed up with measurements or better examples.
+Then extend the reference config:
 
-You will find some of the rules obvious or even trivial. Please remember that one purpose of a guideline is to help someone who is less
-experienced or coming from a different background or language to get up to speed.
+```jsonc
+// tsconfig.json
+{ "extends": "./config/tsconfig.base.json", "include": ["src"], "compilerOptions": { "rootDir": "src" } }
+```
 
-## Contributions and LICENSE
+**Working on this repository**
 
-Comments and suggestions for improvements are most welcome. We plan to modify and extend this document as our understanding improves and the
-language and the set of available libraries improve. More details are found at [CONTRIBUTING](./CONTRIBUTING.md) and [LICENSE](./LICENSE).
+```sh
+npm install
+npm run check        # type-check every example in the guidelines
+npm run build:site   # regenerate docs/index.html from the Markdown
+```
+
+The Markdown is the single source of truth: the page is generated from it, and CI fails if they drift apart. To publish the browser, enable GitHub Pages on the `docs/` folder.
+
+## Contributing and license
+
+Suggestions, counter-examples and measurements are welcome: see [CONTRIBUTING.md](CONTRIBUTING.md). If a rule here contradicts your experience, please try to disprove it.
+Licensed under [MIT](LICENSE). Copy it, adapt it, and make it your team's own.
