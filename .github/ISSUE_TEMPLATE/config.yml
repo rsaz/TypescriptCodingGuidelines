@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Browse the rules
+    url: https://rsaz.github.io/TypescriptCodingGuidelines/
+    about: Search all rules, with examples, before proposing a new one.
+  - name: Report a security problem
+    url: https://github.com/rsaz/TypescriptCodingGuidelines/security/advisories/new
+    about: Report privately. Please don't open a public issue.

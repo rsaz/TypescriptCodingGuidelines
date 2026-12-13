@@ -1,0 +1,22 @@
+name: Report a bug
+description: A broken example, a site problem, or an error in the configs or scripts.
+labels: ["bug"]
+body:
+  - type: dropdown
+    id: where
+    attributes:
+      label: Where
+      options: [Guidelines document, AGENTS.md, Website, Reference configs, Scripts or CI]
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what did you expect?
+    validations:
+      required: true
+  - type: input
+    id: env
+    attributes:
+      label: Environment
+      placeholder: "Browser, or Node + TypeScript versions"

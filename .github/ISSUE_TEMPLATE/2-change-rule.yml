@@ -1,0 +1,31 @@
+name: Challenge or improve a rule
+description: Disagree with a rule, or suggest clearer wording or a better example.
+title: "[RULE-ID] "
+labels: ["rule: change"]
+body:
+  - type: input
+    id: rule
+    attributes:
+      label: Rule ID
+      placeholder: FLOW-4
+    validations:
+      required: true
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What kind of change?
+      options:
+        - The rule is wrong or harmful
+        - The level should change (MUST/SHOULD/MAY)
+        - The wording or rationale is unclear
+        - The example could be better
+        - The enforcement (tool or flag) is wrong or missing
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Details and evidence
+      description: A counter-example, a bug the rule caused, a measurement or a source.
+    validations:
+      required: true
